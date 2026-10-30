@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scoreboard - Chiếc Nón Kỳ Diệu</title>
+    <title>Scoreboard</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         @font-face {
@@ -173,13 +173,48 @@
         .score-value {
             position: relative;
             z-index: 3;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-family: 'UTM HELVETINS_3', 'Segoe UI', Tahoma, sans-serif !important;
             font-size: clamp(3.2rem, 6.2vw, 7rem);
             color: #ffffff;
             text-shadow: 0 0 15px rgba(0, 0, 0, 0.8), 2px 4px 10px rgba(0, 0, 0, 0.9);
             letter-spacing: 2px;
             text-align: center;
+            user-select: none;
             transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .score-text {
+            display: inline-block;
+            text-align: center;
+            line-height: 1;
+        }
+
+        .buzzer-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1em; /* Cùng cỡ chữ với số điểm */
+            font-family: 'UTM HELVETINS_3', 'Segoe UI', sans-serif !important;
+            color: #ffffff;
+            line-height: 1;
+            user-select: none;
+            text-shadow: 0 0 15px rgba(0, 0, 0, 0.8), 2px 4px 10px rgba(0, 0, 0, 0.9);
+            display: none;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .buzzer-arrow-left {
+            left: clamp(10px, 1.8vw, 30px);
+        }
+
+        .buzzer-arrow-right {
+            right: clamp(10px, 1.8vw, 30px);
         }
 
         /* Room ID Prompt Badge (Non-intrusive) */
@@ -242,7 +277,11 @@
                     <div class="watermark-text">CHIẾC NÓN</div>
                     <div class="watermark-text">KỲ DIỆU</div>
                 </div>
-                <div class="score-value" id="score-red">0</div>
+                <div class="score-value">
+                    <span class="buzzer-arrow buzzer-arrow-left" id="arrow-left-red">&gt;</span>
+                    <span class="score-text" id="score-red">0</span>
+                    <span class="buzzer-arrow buzzer-arrow-right" id="arrow-right-red">&lt;</span>
+                </div>
             </div>
 
             <!-- Player 2 (Yellow / Gold) -->
@@ -252,7 +291,11 @@
                     <div class="watermark-text">CHIẾC NÓN</div>
                     <div class="watermark-text">KỲ DIỆU</div>
                 </div>
-                <div class="score-value" id="score-yellow">0</div>
+                <div class="score-value">
+                    <span class="buzzer-arrow buzzer-arrow-left" id="arrow-left-yellow">&gt;</span>
+                    <span class="score-text" id="score-yellow">0</span>
+                    <span class="buzzer-arrow buzzer-arrow-right" id="arrow-right-yellow">&lt;</span>
+                </div>
             </div>
 
             <!-- Player 3 (Blue) -->
@@ -262,7 +305,11 @@
                     <div class="watermark-text">CHIẾC NÓN</div>
                     <div class="watermark-text">KỲ DIỆU</div>
                 </div>
-                <div class="score-value" id="score-blue">0</div>
+                <div class="score-value">
+                    <span class="buzzer-arrow buzzer-arrow-left" id="arrow-left-blue">&gt;</span>
+                    <span class="score-text" id="score-blue">0</span>
+                    <span class="buzzer-arrow buzzer-arrow-right" id="arrow-right-blue">&lt;</span>
+                </div>
             </div>
         </div>
     </div>
@@ -297,6 +344,23 @@
         }
 
         async function init() {
+            const updateBuzzer = (buzzerPlayer) => {
+                const p = (buzzerPlayer === null || buzzerPlayer === undefined || buzzerPlayer === '' || buzzerPlayer === 0 || buzzerPlayer === '0')
+                    ? null
+                    : Number(buzzerPlayer);
+
+                const setArrow = (color, isActive) => {
+                    const left = document.getElementById(`arrow-left-${color}`);
+                    const right = document.getElementById(`arrow-right-${color}`);
+                    if (left) left.style.display = isActive ? 'block' : 'none';
+                    if (right) right.style.display = isActive ? 'block' : 'none';
+                };
+
+                setArrow('red', p === 1);
+                setArrow('yellow', p === 2);
+                setArrow('blue', p === 3);
+            };
+
             const updateScores = (data) => {
                 if (!data) return;
                 const mode = data.score_display_mode || 'round';
@@ -308,6 +372,10 @@
                 if (redEl) redEl.innerText = formatScore(data[`score_red_${mode}`]);
                 if (yellowEl) yellowEl.innerText = formatScore(data[`score_yellow_${mode}`]);
                 if (blueEl) blueEl.innerText = formatScore(data[`score_blue_${mode}`]);
+
+                if ('buzzer_player' in data) {
+                    updateBuzzer(data.buzzer_player);
+                }
             };
 
             if (roomId) {

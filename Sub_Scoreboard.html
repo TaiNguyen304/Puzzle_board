@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sub Scoreboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        @font-face {
+            font-family: 'NVA-SF Fortune Wheel';
+            src: url('NVA-SF Fortune Wheel.ttf') format('truetype'),
+                 url('/NVA-SF Fortune Wheel.ttf') format('truetype'),
+                 url('NVA-SF%20Fortune%20Wheel.ttf') format('truetype'),
+                 url('UTM HELVETINS_3.TTF') format('truetype'),
+                 url('/UTM HELVETINS_3.TTF') format('truetype'),
+                 local('NVA-SF Fortune Wheel'),
+                 local('NVA SF Fortune Wheel'),
+                 local('UTM HelvetIns');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        * {
+            font-weight: bold !important;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        html, body {
+            background-color: transparent !important;
+            background: transparent !important;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+        }
+
+        #overlay-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+
+        /* Full background image directly from Scoreboard.png */
+        #scoreboard-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            object-fit: fill;
+            pointer-events: none;
+        }
+
+        /* Main UI Container: Only live score text aligned to bottom podiums */
+        #main-ui {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            pointer-events: auto;
+        }
+
+        /* Score Container positioned over the 3 podium areas */
+        #score-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: stretch;
+            height: 32vh;
+            width: 100%;
+            position: relative;
+            z-index: 4;
+        }
+
+        .score-podium {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: transparent;
+        }
+
+        /* Live Score Value */
+        .score-value {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'UTM HELVETINS_3', 'Segoe UI', Tahoma, sans-serif !important;
+            font-size: clamp(3.2rem, 6.2vw, 7rem);
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(0, 0, 0, 0.8), 2px 4px 10px rgba(0, 0, 0, 0.9);
+            letter-spacing: 2px;
+            text-align: center;
+            user-select: none;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .score-text {
+            display: inline-block;
+            text-align: center;
+            line-height: 1;
+        }
+
+        .buzzer-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1em; /* Cùng cỡ chữ với số điểm */
+            font-family: 'UTM HELVETINS_3', 'Segoe UI', sans-serif !important;
+            color: #ffffff;
+            line-height: 1;
+            user-select: none;
+            text-shadow: 0 0 15px rgba(0, 0, 0, 0.8), 2px 4px 10px rgba(0, 0, 0, 0.9);
+            display: none;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .buzzer-arrow-left {
+            left: clamp(10px, 1.8vw, 30px);
+        }
+
+        .buzzer-arrow-right {
+            right: clamp(10px, 1.8vw, 30px);
+        }
+
+        /* Room ID Prompt Badge (Non-intrusive) */
+        #room-status-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #ffd700;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            z-index: 99;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            display: none;
+        }
+
+        #room-status-badge.show {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="room-status-badge">Phòng: <span id="current-room-text">Chưa kết nối (?roomid=...)</span></div>
+
+    <!-- Image Background Layer directly using Scoreboard.png (no camera cutout shapes) -->
+    <img id="scoreboard-bg" src="Scoreboard.png" alt="Scoreboard">
+
+    <!-- Foreground UI: 3 Player Podium Score texts (keeping only text ghi điểm & buzzer indicators) -->
+    <div id="main-ui">
+        <div id="score-container">
+            <!-- Player 1 (Red) -->
+            <div class="score-podium" id="podium-red">
+                <div class="score-value">
+                    <span class="buzzer-arrow buzzer-arrow-left" id="arrow-left-red">&gt;</span>
+                    <span class="score-text" id="score-red">0</span>
+                    <span class="buzzer-arrow buzzer-arrow-right" id="arrow-right-red">&lt;</span>
+                </div>
+            </div>
+
+            <!-- Player 2 (Yellow / Gold) -->
+            <div class="score-podium" id="podium-yellow">
+                <div class="score-value">
+                    <span class="buzzer-arrow buzzer-arrow-left" id="arrow-left-yellow">&gt;</span>
+                    <span class="score-text" id="score-yellow">0</span>
+                    <span class="buzzer-arrow buzzer-arrow-right" id="arrow-right-yellow">&lt;</span>
+                </div>
+            </div>
+
+            <!-- Player 3 (Blue) -->
+            <div class="score-podium" id="podium-blue">
+                <div class="score-value">
+                    <span class="buzzer-arrow buzzer-arrow-left" id="arrow-left-blue">&gt;</span>
+                    <span class="score-text" id="score-blue">0</span>
+                    <span class="buzzer-arrow buzzer-arrow-right" id="arrow-right-blue">&lt;</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var SUPABASE_URL = 'https://tfdgtdderkaergijhucb.supabase.co';
+        var SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmZGd0ZGRlcmthZXJnaWpodWNiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg0NjM5MzksImV4cCI6MjA5NDAzOTkzOX0._BOLe4xH5ZuhfXfsdS63eY9N12wyomq58GG0toi1aIE';
+        var db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const roomId = urlParams.get('roomid') || urlParams.get('room_id') || urlParams.get('room');
+
+        const roomBadge = document.getElementById('room-status-badge');
+        const roomText = document.getElementById('current-room-text');
+
+        if (!roomId) {
+            if (roomBadge && roomText) {
+                roomBadge.classList.add('show');
+                roomText.innerText = 'Chưa có ?roomid trên URL (Demo mode)';
+            }
+        } else {
+            if (roomText) roomText.innerText = roomId;
+        }
+
+        function getRoomFilterValue(value = roomId) {
+            const normalized = value == null ? "" : String(value).trim();
+            return /^\d+$/.test(normalized) ? Number(normalized) : normalized;
+        }
+
+        function formatScore(num) {
+            return (num || 0).toLocaleString('vi-VN');
+        }
+
+        async function init() {
+            const updateBuzzer = (buzzerPlayer) => {
+                const p = (buzzerPlayer === null || buzzerPlayer === undefined || buzzerPlayer === '' || buzzerPlayer === 0 || buzzerPlayer === '0')
+                    ? null
+                    : Number(buzzerPlayer);
+
+                const setArrow = (color, isActive) => {
+                    const left = document.getElementById(`arrow-left-${color}`);
+                    const right = document.getElementById(`arrow-right-${color}`);
+                    if (left) left.style.display = isActive ? 'block' : 'none';
+                    if (right) right.style.display = isActive ? 'block' : 'none';
+                };
+
+                setArrow('red', p === 1);
+                setArrow('yellow', p === 2);
+                setArrow('blue', p === 3);
+            };
+
+            const updateScores = (data) => {
+                if (!data) return;
+                const mode = data.score_display_mode || 'round';
+
+                const redEl = document.getElementById('score-red');
+                const yellowEl = document.getElementById('score-yellow');
+                const blueEl = document.getElementById('score-blue');
+
+                if (redEl) redEl.innerText = formatScore(data[`score_red_${mode}`]);
+                if (yellowEl) yellowEl.innerText = formatScore(data[`score_yellow_${mode}`]);
+                if (blueEl) blueEl.innerText = formatScore(data[`score_blue_${mode}`]);
+
+                if ('buzzer_player' in data) {
+                    updateBuzzer(data.buzzer_player);
+                }
+            };
+
+            if (roomId) {
+                try {
+                    // 1. Get initial data from Supabase
+                    const { data, error } = await db.from('wheel_game')
+                        .select('*')
+                        .eq('room_id', getRoomFilterValue())
+                        .maybeSingle();
+
+                    if (!error && data) {
+                        updateScores(data);
+                    }
+
+                    // 2. Real-time subscription
+                    db.channel('sub_scoreboard_realtime').on('postgres_changes', {
+                        event: 'UPDATE',
+                        schema: 'public',
+                        table: 'wheel_game',
+                        filter: `room_id=eq.${encodeURIComponent(String(roomId))}`
+                    }, payload => {
+                        const newData = payload.new;
+                        if (newData) updateScores(newData);
+                    }).subscribe();
+
+                    // 3. Fallback sync polling
+                    setInterval(async () => {
+                        try {
+                            const { data: pollData } = await db.from('wheel_game')
+                                .select('*')
+                                .eq('room_id', getRoomFilterValue())
+                                .maybeSingle();
+                            if (pollData) updateScores(pollData);
+                        } catch (e) {
+                            console.error('Sub_Scoreboard poll error:', e);
+                        }
+                    }, 2000);
+
+                } catch (err) {
+                    console.error('Sub_Scoreboard init error:', err);
+                }
+            }
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

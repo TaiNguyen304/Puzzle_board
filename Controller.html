@@ -660,6 +660,30 @@
             </button>
         </div>
 
+        <!-- BẢNG 52 Ô NHẬP TEXT TÙY CHỌN -->
+        <div id="custom-board-panel" style="margin-top: 15px; border: 2px solid #ff00cc; padding: 10px; border-radius: 8px; background: #1a0f30;">
+            <div style="color: #39ff14; font-size: 0.85rem; margin-bottom: 8px; text-transform: uppercase; text-align: center; letter-spacing: 1px;">
+                BẢNG 52 Ô NHẬP TEXT TÙY CHỌN (12 - 14 - 14 - 12)
+            </div>
+            <div id="custom-board-grid" style="display: flex; flex-direction: column; gap: 4px; align-items: center; background: #0b0714; padding: 8px; border-radius: 6px; overflow-x: auto;">
+            </div>
+            <!-- 4 NÚT BẤM -->
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px;">
+                <button type="button" onclick="customBoardSetText()" style="background: #39ff14; color: #000000; padding: 8px 4px; font-size: 0.8rem; border-radius: 4px; border: none; cursor: pointer; font-weight: bold !important;">
+                    Set
+                </button>
+                <button type="button" onclick="customBoardRevealText()" style="background: #800080; color: #ffffff; padding: 8px 4px; font-size: 0.8rem; border-radius: 4px; border: none; cursor: pointer; font-weight: bold !important;">
+                    Hiện text
+                </button>
+                <button type="button" onclick="customBoardResetBoard()" style="background: #ff0000; color: #ffffff; padding: 8px 4px; font-size: 0.8rem; border-radius: 4px; border: none; cursor: pointer; font-weight: bold !important;">
+                    Reset
+                </button>
+                <button type="button" onclick="customBoardClearInputs()" style="background: #ffff00; color: #000000; padding: 8px 4px; font-size: 0.8rem; border-radius: 4px; border: none; cursor: pointer; font-weight: bold !important;">
+                    Xóa text
+                </button>
+            </div>
+        </div>
+
         <div style="margin-top: 10px; margin-bottom: 10px;">
             <label style="color:var(--pink); font-size:0.85rem; display:block; margin-bottom:5px;">LIST NHẠC MỞ
                 CHỮ:</label>
@@ -782,6 +806,8 @@
                     Lá</button>
                 <button onclick="changeBorderColor('rgb(255,255,255)')"
                     style="background: #222; border: 2px solid rgb(255,255,255); color: #fff; cursor: pointer; padding: 5px; text-shadow: 0 0 2px #000;">Trắng</button>
+                <button onclick="changeBorderColor('#00ffff')"
+                    style="background: transparent; border: 2px solid #00ffff; color: #00ffff; cursor: pointer; padding: 5px; grid-column: span 2;">Xanh da trời</button>
             </div>
         </div>
 
@@ -799,10 +825,17 @@
                     <input type="checkbox" id="chk-red-last-spin" style="cursor: pointer;">
                     <label for="chk-red-last-spin" style="cursor: pointer;">Lượt quay cuối cùng</label>
                 </div>
-                <input type="text" id="input-red"
-                    style="width:100%; padding:8px; background:#000; color:#fff; border:1px solid #555; margin-bottom:5px;"
-                    placeholder="Nhập điểm..." oninput="formatInput(this)">
-                <div style="display: flex; gap: 5px;">
+                <div style="display: flex; gap: 5px; margin-bottom: 5px;">
+                    <input type="text" id="input-red"
+                        style="flex: 1; min-width: 0; padding:8px; background:#000; color:#fff; border:1px solid #555;"
+                        placeholder="Nhập điểm..." oninput="formatInput(this)">
+                    <input type="number" id="freq-red" value="1" min="1"
+                        style="width: 55px; padding:8px 4px; background:#000; color:#ffff00; border:1px solid #555; text-align: center;"
+                        title="Tần số nhân" placeholder="Tần số">
+                    <button type="button" onclick="clearScoreInput('red')"
+                        style="background:#ff00ff; color:#000000; border:none; padding:5px 8px; font-size:11px; cursor:pointer; border-radius:3px; white-space:nowrap; font-weight: bold !important;">Xóa text</button>
+                </div>
+                <div style="display: flex; gap: 5px; margin-bottom: 5px;">
                     <button style="background:green; color:white; font-size: 10px; padding: 5px; flex: 1;"
                         onclick="addScore('red', 'total')">TỔNG +</button>
                     <button style="background:#39ff14; color:black; font-size: 10px; padding: 5px; flex: 1;"
@@ -810,6 +843,8 @@
                     <button style="background:aqua; color:black; font-size: 10px; padding: 5px; flex: 1;"
                         onclick="subScore('red', 'round')">VÒNG -</button>
                 </div>
+                <button type="button" onclick="addRoundToTotal('red')"
+                    style="background:#800080; color:#ffffff; font-size:10px; padding:6px; width:100%; border:none; cursor:pointer; border-radius:3px; margin-bottom:5px; font-weight: bold !important;">CỘNG VÒNG VÀO TỔNG</button>
                 <div style="margin-top: 10px; display: flex; gap: 5px;">
                     <button onclick="updatePlayerLight('red', 'color')"
                         style="background: #ff0000; color: #fff; flex: 1; padding: 5px; cursor: pointer; font-size: 12px;">Đèn
@@ -852,10 +887,17 @@
                     <input type="checkbox" id="chk-yellow-last-spin" style="cursor: pointer;">
                     <label for="chk-yellow-last-spin" style="cursor: pointer;">Lượt quay cuối cùng</label>
                 </div>
-                <input type="text" id="input-yellow"
-                    style="width:100%; padding:8px; background:#000; color:#fff; border:1px solid #555; margin-bottom:5px;"
-                    placeholder="Nhập điểm..." oninput="formatInput(this)">
-                <div style="display: flex; gap: 5px;">
+                <div style="display: flex; gap: 5px; margin-bottom: 5px;">
+                    <input type="text" id="input-yellow"
+                        style="flex: 1; min-width: 0; padding:8px; background:#000; color:#fff; border:1px solid #555;"
+                        placeholder="Nhập điểm..." oninput="formatInput(this)">
+                    <input type="number" id="freq-yellow" value="1" min="1"
+                        style="width: 55px; padding:8px 4px; background:#000; color:#ffff00; border:1px solid #555; text-align: center;"
+                        title="Tần số nhân" placeholder="Tần số">
+                    <button type="button" onclick="clearScoreInput('yellow')"
+                        style="background:#ff00ff; color:#000000; border:none; padding:5px 8px; font-size:11px; cursor:pointer; border-radius:3px; white-space:nowrap; font-weight: bold !important;">Xóa text</button>
+                </div>
+                <div style="display: flex; gap: 5px; margin-bottom: 5px;">
                     <button style="background:green; color:white; font-size: 10px; padding: 5px; flex: 1;"
                         onclick="addScore('yellow', 'total')">TỔNG +</button>
                     <button style="background:#39ff14; color:black; font-size: 10px; padding: 5px; flex: 1;"
@@ -863,6 +905,8 @@
                     <button style="background:aqua; color:black; font-size: 10px; padding: 5px; flex: 1;"
                         onclick="subScore('yellow', 'round')">VÒNG -</button>
                 </div>
+                <button type="button" onclick="addRoundToTotal('yellow')"
+                    style="background:#800080; color:#ffffff; font-size:10px; padding:6px; width:100%; border:none; cursor:pointer; border-radius:3px; margin-bottom:5px; font-weight: bold !important;">CỘNG VÒNG VÀO TỔNG</button>
                 <div style="margin-top: 10px; display: flex; gap: 5px;">
                     <button onclick="updatePlayerLight('yellow', 'color')"
                         style="background: #ffff00; color: #000; flex: 1; padding: 5px; cursor: pointer; font-size: 12px;">Đèn
@@ -905,10 +949,17 @@
                     <input type="checkbox" id="chk-blue-last-spin" style="cursor: pointer;">
                     <label for="chk-blue-last-spin" style="cursor: pointer;">Lượt quay cuối cùng</label>
                 </div>
-                <input type="text" id="input-blue"
-                    style="width:100%; padding:8px; background:#000; color:#fff; border:1px solid #555; margin-bottom:5px;"
-                    placeholder="Nhập điểm..." oninput="formatInput(this)">
-                <div style="display: flex; gap: 5px;">
+                <div style="display: flex; gap: 5px; margin-bottom: 5px;">
+                    <input type="text" id="input-blue"
+                        style="flex: 1; min-width: 0; padding:8px; background:#000; color:#fff; border:1px solid #555;"
+                        placeholder="Nhập điểm..." oninput="formatInput(this)">
+                    <input type="number" id="freq-blue" value="1" min="1"
+                        style="width: 55px; padding:8px 4px; background:#000; color:#ffff00; border:1px solid #555; text-align: center;"
+                        title="Tần số nhân" placeholder="Tần số">
+                    <button type="button" onclick="clearScoreInput('blue')"
+                        style="background:#ff00ff; color:#000000; border:none; padding:5px 8px; font-size:11px; cursor:pointer; border-radius:3px; white-space:nowrap; font-weight: bold !important;">Xóa text</button>
+                </div>
+                <div style="display: flex; gap: 5px; margin-bottom: 5px;">
                     <button style="background:green; color:white; font-size: 10px; padding: 5px; flex: 1;"
                         onclick="addScore('blue', 'total')">TỔNG +</button>
                     <button style="background:#39ff14; color:black; font-size: 10px; padding: 5px; flex: 1;"
@@ -916,6 +967,8 @@
                     <button style="background:aqua; color:black; font-size: 10px; padding: 5px; flex: 1;"
                         onclick="subScore('blue', 'round')">VÒNG -</button>
                 </div>
+                <button type="button" onclick="addRoundToTotal('blue')"
+                    style="background:#800080; color:#ffffff; font-size:10px; padding:6px; width:100%; border:none; cursor:pointer; border-radius:3px; margin-bottom:5px; font-weight: bold !important;">CỘNG VÒNG VÀO TỔNG</button>
                 <div style="margin-top: 10px; display: flex; gap: 5px;">
                     <button onclick="updatePlayerLight('blue', 'color')"
                         style="background: #0000ff; color: #fff; flex: 1; padding: 5px; cursor: pointer; font-size: 12px;">Đèn
@@ -995,6 +1048,7 @@
         let lastBuzzerState = 0;
 
         window.onload = async () => {
+            initCustomBoardGrid();
             renderKeyboard();
             try {
                 const res = await fetch('PuzzleBoard.xlsx');
@@ -1264,7 +1318,10 @@
                 currentPuzzleRaw = data.puzzle_text || "";
 
                 if (data.board_layout) {
-                    try { currentLayout = JSON.parse(data.board_layout); } catch (e) { currentLayout = null; }
+                    try {
+                        currentLayout = JSON.parse(data.board_layout);
+                        if (currentLayout) populateCustomBoardInputs(currentLayout);
+                    } catch (e) { currentLayout = null; }
                 }
 
                 if ('timer' in data) {
@@ -2603,23 +2660,229 @@
             let val = input.value.replace(/\D/g, "");
             input.value = val ? Number(val).toLocaleString('vi-VN') : "";
         }
+        function clearScoreInput(p) {
+            const input = document.getElementById(`input-${p}`);
+            if (input) input.value = "";
+            const freq = document.getElementById(`freq-${p}`);
+            if (freq) freq.value = "1";
+        }
+
+        async function addRoundToTotal(p) {
+            scores[p].total += (scores[p].round || 0);
+            await syncScores();
+        }
+
         async function addScore(p, t) {
-            const val = parseInt(document.getElementById(`input-${p}`).value.replace(/\./g, "")) || 0;
+            const baseVal = parseInt(document.getElementById(`input-${p}`).value.replace(/\./g, "")) || 0;
+            const freq = parseInt(document.getElementById(`freq-${p}`)?.value) || 1;
+            const val = baseVal * freq;
             scores[p][t] += val;
 
-            const isLastSpin = document.getElementById(`chk-${p}-last-spin`)?.checked;
-
-            if (!(t === 'round' && isLastSpin)) {
-                document.getElementById(`input-${p}`).value = "";
-            }
+            // Textbox nhập điểm không tự xóa nữa
 
             await syncScores();
         }
         async function subScore(p, t) {
-            const val = parseInt(document.getElementById(`input-${p}`).value.replace(/\./g, "")) || 0;
+            const baseVal = parseInt(document.getElementById(`input-${p}`).value.replace(/\./g, "")) || 0;
+            const freq = parseInt(document.getElementById(`freq-${p}`)?.value) || 1;
+            const val = baseVal * freq;
             scores[p][t] -= val;
-            document.getElementById(`input-${p}`).value = "";
+
+            // Textbox nhập điểm không tự xóa nữa
+
             await syncScores();
+        }
+
+        /* CHỨC NĂNG BẢNG 52 Ô NHẬP TEXT TÙY CHỌN */
+        function initCustomBoardGrid() {
+            const grid = document.getElementById('custom-board-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            const config = [
+                { r: 0, startCol: 1, count: 12 },
+                { r: 1, startCol: 0, count: 14 },
+                { r: 2, startCol: 0, count: 14 },
+                { r: 3, startCol: 1, count: 12 }
+            ];
+            let allInputs = [];
+            config.forEach(({ r, startCol, count }) => {
+                const rowDiv = document.createElement('div');
+                rowDiv.style.cssText = 'display: flex; gap: 3px; justify-content: center; width: 100%;';
+                for (let c = 0; c < count; c++) {
+                    const actualCol = startCol + c;
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.id = `custom-cell-${r}-${actualCol}`;
+                    input.className = 'custom-cell-input';
+                    input.maxLength = 2;
+                    input.style.cssText = 'width: 26px; height: 28px; text-align: center; font-size: 13px; font-weight: bold; text-transform: uppercase; background: #000; color: #39ff14; border: 1px solid #555; border-radius: 2px; padding: 0; outline: none;';
+                    input.dataset.r = r;
+                    input.dataset.c = actualCol;
+
+                    input.addEventListener('input', function() {
+                        this.value = this.value.toUpperCase();
+                        if (this.value.length >= 1) {
+                            const idx = allInputs.indexOf(this);
+                            if (idx !== -1 && idx < allInputs.length - 1) {
+                                allInputs[idx + 1].focus();
+                                allInputs[idx + 1].select();
+                            }
+                        }
+                    });
+                    input.addEventListener('keydown', function(e) {
+                        if (e.key === 'Backspace' && this.value === '') {
+                            const idx = allInputs.indexOf(this);
+                            if (idx > 0) {
+                                allInputs[idx - 1].focus();
+                                allInputs[idx - 1].select();
+                            }
+                        } else if (e.key === 'ArrowRight') {
+                            const idx = allInputs.indexOf(this);
+                            if (idx < allInputs.length - 1) allInputs[idx + 1].focus();
+                        } else if (e.key === 'ArrowLeft') {
+                            const idx = allInputs.indexOf(this);
+                            if (idx > 0) allInputs[idx - 1].focus();
+                        }
+                    });
+
+                    allInputs.push(input);
+                    rowDiv.appendChild(input);
+                }
+                grid.appendChild(rowDiv);
+            });
+        }
+
+        function populateCustomBoardInputs(layout) {
+            if (!layout || !Array.isArray(layout)) return;
+            const config = [
+                { r: 0, startCol: 1, count: 12 },
+                { r: 1, startCol: 0, count: 14 },
+                { r: 2, startCol: 0, count: 14 },
+                { r: 3, startCol: 1, count: 12 }
+            ];
+            config.forEach(({ r, startCol, count }) => {
+                for (let c = 0; c < count; c++) {
+                    const actualCol = startCol + c;
+                    const input = document.getElementById(`custom-cell-${r}-${actualCol}`);
+                    if (input && layout[r] && layout[r][actualCol] != null) {
+                        const cellVal = layout[r][actualCol];
+                        const char = (typeof cellVal === 'object' && cellVal) ? (cellVal.char || cellVal.v || "") : String(cellVal || "");
+                        if (document.activeElement !== input) {
+                            input.value = char;
+                        }
+                    }
+                }
+            });
+        }
+
+        function customBoardBuildLayout() {
+            const layout = [
+                Array(14).fill(""),
+                Array(14).fill(""),
+                Array(14).fill(""),
+                Array(14).fill("")
+            ];
+            let allChars = [];
+            let activePositions = [];
+            const config = [
+                { r: 0, startCol: 1, count: 12 },
+                { r: 1, startCol: 0, count: 14 },
+                { r: 2, startCol: 0, count: 14 },
+                { r: 3, startCol: 1, count: 12 }
+            ];
+
+            config.forEach(({ r, startCol, count }) => {
+                for (let c = 0; c < count; c++) {
+                    const actualCol = startCol + c;
+                    const input = document.getElementById(`custom-cell-${r}-${actualCol}`);
+                    const val = input ? input.value.trim().toUpperCase() : "";
+                    layout[r][actualCol] = val;
+                    if (val) {
+                        allChars.push(val);
+                        const pos = rcToPosition(r, actualCol);
+                        if (pos != null) activePositions.push(pos);
+                    }
+                }
+            });
+
+            return { layout, allChars, activePositions, rawText: allChars.join(' ') };
+        }
+
+        async function customBoardSetText() {
+            const { layout, allChars, rawText } = customBoardBuildLayout();
+            currentLayout = layout;
+            currentPuzzleRaw = rawText;
+            usedChars = [];
+
+            if (!currentRoomId) {
+                showPopup("Thông báo", "Chưa kết nối phòng (room_id)!");
+                return;
+            }
+
+            const { error } = await db.from('wheel_game').update({
+                puzzle_text: rawText,
+                category: "",
+                revealed_chars: "",
+                pending_positions: "",
+                marked_positions: "",
+                revealed_positions: "",
+                board_layout: JSON.stringify(layout),
+                decoding_positions: "",
+                is_full_reveal: false,
+                border_color: 'rgb(128,0,128)'
+            }).eq('room_id', currentRoomId);
+
+            if (!error) {
+                if (document.getElementById('st-puz')) document.getElementById('st-puz').innerText = rawText || "-";
+                if (document.getElementById('st-cat')) document.getElementById('st-cat').innerText = "-";
+                if (typeof renderKeyboard === 'function') renderKeyboard();
+                showPopup("Thành công", "Đã lưu text lên bảng ô chữ!");
+            } else {
+                console.error("Lỗi customBoardSetText:", error);
+                showPopup("Lỗi", "Không thể lưu text lên bảng!");
+            }
+        }
+
+        async function customBoardRevealText() {
+            const { layout, allChars, activePositions, rawText } = customBoardBuildLayout();
+            currentLayout = layout;
+            currentPuzzleRaw = rawText;
+
+            if (!currentRoomId) {
+                showPopup("Thông báo", "Chưa kết nối phòng (room_id)!");
+                return;
+            }
+
+            const { error } = await db.from('wheel_game').update({
+                puzzle_text: rawText,
+                board_layout: JSON.stringify(layout),
+                revealed_positions: activePositions.join(','),
+                revealed_chars: allChars.join(','),
+                is_full_reveal: true,
+                border_color: 'rgb(57, 255, 20)'
+            }).eq('room_id', currentRoomId);
+
+            if (!error) {
+                if (document.getElementById('st-puz')) document.getElementById('st-puz').innerText = rawText || "-";
+                showPopup("Thành công", "Đã hiện text lên bảng ô chữ ở tất cả các màn!");
+            } else {
+                console.error("Lỗi customBoardRevealText:", error);
+                showPopup("Lỗi", "Không thể hiện text lên bảng!");
+            }
+        }
+
+        async function customBoardResetBoard() {
+            if (typeof resetBoard === 'function') {
+                await resetBoard();
+                showPopup("Thành công", "Đã reset bảng ô chữ về trạng thái trống!");
+            }
+        }
+
+        function customBoardClearInputs() {
+            const inputs = document.querySelectorAll('.custom-cell-input');
+            inputs.forEach(input => input.value = '');
+            const first = document.getElementById('custom-cell-0-1');
+            if (first) first.focus();
         }
         async function resetScores(t) {
             scores.red[t] = 0; scores.yellow[t] = 0; scores.blue[t] = 0;
