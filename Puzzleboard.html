@@ -611,6 +611,51 @@
             });
         }
 
+        function applyBoardBackground(bg) {
+            if (!bg || bg === 'default' || bg === 'MĐ' || bg === 'mặc định' || bg === 'none') {
+                document.body.style.backgroundImage = 'none';
+                document.body.style.backgroundColor = '#2f4f4f';
+                document.body.style.backgroundAttachment = '';
+                document.body.style.backgroundSize = '';
+                document.body.style.backgroundPosition = '';
+                document.body.style.backgroundRepeat = '';
+            } else {
+                let bgFile = String(bg).trim();
+                if (!bgFile.toLowerCase().endsWith('.jpg') && !bgFile.toLowerCase().endsWith('.png')) {
+                    bgFile += '.jpg';
+                }
+                document.body.style.backgroundImage = `url("${encodeURI(bgFile)}")`;
+                document.body.style.backgroundAttachment = 'fixed';
+                document.body.style.backgroundSize = 'cover';
+                document.body.style.backgroundPosition = 'center center';
+                document.body.style.backgroundRepeat = 'no-repeat';
+            }
+        }
+
+        function handleBorderColorAndBg(borderField) {
+            if (!borderField) return;
+            let borderColor = borderField;
+            let bg = null;
+            if (borderField.includes('|bg:')) {
+                const parts = borderField.split('|bg:');
+                borderColor = parts[0];
+                bg = parts[1];
+            }
+            if (borderColor) {
+                document.documentElement.style.setProperty('--border-color', borderColor);
+                const b = document.getElementById('board');
+                if (b) b.style.boxShadow = `0 0 60px ${borderColor}`;
+                const p = document.getElementById('puzzle-main-container');
+                if (p) {
+                    p.style.borderColor = borderColor;
+                    p.style.boxShadow = `0 0 20px ${borderColor}`;
+                }
+            }
+            if (bg) {
+                applyBoardBackground(bg);
+            }
+        }
+
         async function fetchState() {
             const { data, error } = await db.from('wheel_game').select('*').eq('room_id', getRoomFilterValue()).single();
             if (error) {
@@ -618,6 +663,12 @@
                 return;
             }
             if (data) {
+                if (data.border_color) {
+                    handleBorderColorAndBg(data.border_color);
+                }
+                if (data.board_background) {
+                    applyBoardBackground(data.board_background);
+                }
                 handleTimerSync(data.timer, data.timer_running);
 
                 // Đồng bộ trạng thái tín hiệu âm thanh ban đầu từ database khi vừa mở trang lên
@@ -636,13 +687,6 @@
                     document.getElementById('score-blue').innerText = (data.score_blue_round || 0).toLocaleString('vi-VN');
                 }
 
-                if (data.border_color) {
-                    document.documentElement.style.setProperty('--border-color', data.border_color);
-                    document.getElementById('board').style.boxShadow = `0 0 60px ${data.border_color}`;
-                    document.getElementById('puzzle-main-container').style.borderColor = data.border_color;
-                    document.getElementById('puzzle-main-container').style.boxShadow = `0 0 20px ${data.border_color}`;
-                }
-
                 const puz = data.puzzle_text || "";
                 const cat = data.category || "";
                 const rev = data.revealed_chars ? data.revealed_chars.split(',').map(s => s.trim()).filter(Boolean) : [];
@@ -659,11 +703,55 @@
 
         window.onload = async () => {
             createBoard();
+            const initBg = localStorage.getItem('wheel_board_background_' + roomId) || localStorage.getItem('wheel_board_background');
+            if (initBg) {
+                applyBoardBackground(initBg);
+            }
             await fetchState();
 
+            window.addEventListener('storage', (e) => {
+                if (e.key === 'wheel_board_background' || (roomId && e.key === 'wheel_board_background_' + roomId)) {
+                    applyBoardBackground(e.newValue);
+                }
+            });
+
+            try {
+                const bc = new BroadcastChannel('wheel_game_channel');
+                bc.onmessage = (event) => {
+                    if (event.data && event.data.type === 'SET_BOARD_BACKGROUND') {
+                        if (!event.data.roomId || !roomId || String(event.data.roomId) === String(roomId)) {
+                            applyBoardBackground(event.data.bg);
+                        }
+                    }
+                };
+            } catch (e) {}
+
+            const onBgBroadcast = payload => {
+                if (payload && payload.payload && payload.payload.bg !== undefined) {
+                    if (!payload.payload.roomId || !roomId || String(payload.payload.roomId) === String(roomId)) {
+                        applyBoardBackground(payload.payload.bg);
+                    }
+                }
+            };
+
+            db.channel('wheel_game_bg_realtime_' + roomId)
+                .on('broadcast', { event: 'set_board_background' }, onBgBroadcast)
+                .subscribe();
+
+            db.channel('wheel_room_common')
+                .on('broadcast', { event: 'set_board_background' }, onBgBroadcast)
+                .subscribe();
+
             db.channel('puzzle_realtime')
+                .on('broadcast', { event: 'set_board_background' }, onBgBroadcast)
                 .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'wheel_game', filter: `room_id=eq.${encodeURIComponent(String(roomId))}` }, payload => {
                     const data = payload.new;
+                    if (data.border_color) {
+                        handleBorderColorAndBg(data.border_color);
+                    }
+                    if ('board_background' in data) {
+                        applyBoardBackground(data.board_background);
+                    }
 
                     // Theo dõi Realtime tín hiệu âm thanh mới từ Soundboard đổ về
                     if ('current_sound' in data) {

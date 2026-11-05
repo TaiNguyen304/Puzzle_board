@@ -1008,9 +1008,93 @@
             else if (p === 3) ind3.classList.add('active-p3');
         }
 
+        function applyBoardBackground(bg) {
+            if (!bg || bg === 'default' || bg === 'MĐ' || bg === 'mặc định' || bg === 'none') {
+                document.body.style.backgroundImage = 'none';
+                document.body.style.backgroundColor = '#120A21';
+                document.body.style.backgroundAttachment = '';
+                document.body.style.backgroundSize = '';
+                document.body.style.backgroundPosition = '';
+                document.body.style.backgroundRepeat = '';
+            } else {
+                let bgFile = String(bg).trim();
+                if (!bgFile.toLowerCase().endsWith('.jpg') && !bgFile.toLowerCase().endsWith('.png')) {
+                    bgFile += '.jpg';
+                }
+                document.body.style.backgroundImage = `url("${encodeURI(bgFile)}")`;
+                document.body.style.backgroundAttachment = 'fixed';
+                document.body.style.backgroundSize = 'cover';
+                document.body.style.backgroundPosition = 'center center';
+                document.body.style.backgroundRepeat = 'no-repeat';
+            }
+        }
+
+        function handleBorderColorAndBg(borderField) {
+            if (!borderField) return;
+            let borderColor = borderField;
+            let bg = null;
+            if (borderField.includes('|bg:')) {
+                const parts = borderField.split('|bg:');
+                borderColor = parts[0];
+                bg = parts[1];
+            }
+            if (borderColor) {
+                boardStateCache.border_color = borderColor;
+                const container = document.getElementById('puzzle-main-container');
+                if (container) {
+                    container.style.border = `24px solid ${borderColor}`;
+                    container.style.boxShadow = `0 0 40px ${borderColor}`;
+                }
+                document.documentElement.style.setProperty('--border-color', borderColor);
+                const board = document.getElementById('board');
+                if (board) board.style.boxShadow = `0 0 60px ${borderColor}`;
+            }
+            if (bg) {
+                applyBoardBackground(bg);
+            }
+        }
+
         async function init() {
             createBoard();
             renderKeyboardStatus([]);
+
+            const initBg = localStorage.getItem('wheel_board_background_' + roomId) || localStorage.getItem('wheel_board_background');
+            if (initBg) {
+                applyBoardBackground(initBg);
+            }
+
+            window.addEventListener('storage', (e) => {
+                if (e.key === 'wheel_board_background' || (roomId && e.key === 'wheel_board_background_' + roomId)) {
+                    applyBoardBackground(e.newValue);
+                }
+            });
+
+            try {
+                const bc = new BroadcastChannel('wheel_game_channel');
+                bc.onmessage = (event) => {
+                    if (event.data && event.data.type === 'SET_BOARD_BACKGROUND') {
+                        if (!event.data.roomId || !roomId || String(event.data.roomId) === String(roomId)) {
+                            applyBoardBackground(event.data.bg);
+                        }
+                    }
+                };
+            } catch (e) {}
+
+            const onBgBroadcast = payload => {
+                if (payload && payload.payload && payload.payload.bg !== undefined) {
+                    if (!payload.payload.roomId || !roomId || String(payload.payload.roomId) === String(roomId)) {
+                        applyBoardBackground(payload.payload.bg);
+                    }
+                }
+            };
+
+            db.channel('wheel_game_bg_realtime_' + roomId)
+                .on('broadcast', { event: 'set_board_background' }, onBgBroadcast)
+                .subscribe();
+
+            db.channel('wheel_room_common')
+                .on('broadcast', { event: 'set_board_background' }, onBgBroadcast)
+                .subscribe();
 
             const { data } = await db.from('wheel_game').select('*').eq('room_id', getRoomFilterValue()).maybeSingle();
             if (data) {
@@ -1018,6 +1102,13 @@
 
                 if (data.current_sound) {
                     lastPlayedSignal = data.current_sound;
+                }
+
+                if (data.border_color) {
+                    handleBorderColorAndBg(data.border_color);
+                }
+                if (data.board_background) {
+                    applyBoardBackground(data.board_background);
                 }
 
                 updateHostUI(data);
@@ -1034,6 +1125,13 @@
 
                 if ('current_sound' in newData) {
                     handleSoundSync(newData.current_sound);
+                }
+
+                if (newData.border_color) {
+                    handleBorderColorAndBg(newData.border_color);
+                }
+                if ('board_background' in newData) {
+                    applyBoardBackground(newData.board_background);
                 }
 
                 if ('buzzer_player' in newData) {

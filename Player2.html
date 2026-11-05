@@ -36,7 +36,7 @@
             height: 100%;
         }
 
-        /* BÊN TRÁI CHIẾM 80% GIAO DIỆN */
+        /* BÊN TRÁI: CHIẾM TOÀN BỘ CHIỀU NGANG TRỪ THANH BÊN PHẢI */
         #left-container {
             width: 80%;
             height: 100%;
@@ -46,6 +46,10 @@
             align-items: center;
             padding: 20px;
             border-right: 3px solid #222;
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-color: #120A21;
         }
 
         /* BÊN PHẢI NGOÀI CÙNG CHIẾM 20% GIAO DIỆN */
@@ -746,27 +750,129 @@
         }
 
         function applyBorderColor(color) {
+            if (!color) return;
+            let cleanColor = color;
+            if (color.includes('|bg:')) {
+                const parts = color.split('|bg:');
+                cleanColor = parts[0];
+                if (parts[1]) applyBoardBackground(parts[1]);
+            }
             const container = document.getElementById('puzzle-main-container');
             const board = document.getElementById('board');
 
             if (container) {
-                container.style.border = `12px solid ${color}`;
-                container.style.boxShadow = `0 0 40px ${color}`;
+                container.style.border = `12px solid ${cleanColor}`;
+                container.style.boxShadow = `0 0 40px ${cleanColor}`;
             }
 
-            document.documentElement.style.setProperty('--border-color', color);
+            document.documentElement.style.setProperty('--border-color', cleanColor);
 
             if (board) {
-                board.style.boxShadow = `0 0 60px ${color}`;
+                board.style.boxShadow = `0 0 60px ${cleanColor}`;
+            }
+        }
+
+        function handleBorderColorAndBg(borderField) {
+            if (!borderField) return;
+            let borderColor = borderField;
+            let bg = null;
+            if (borderField.includes('|bg:')) {
+                const parts = borderField.split('|bg:');
+                borderColor = parts[0];
+                bg = parts[1];
+            }
+            if (borderColor) {
+                applyBorderColor(borderColor);
+            }
+            if (bg) {
+                applyBoardBackground(bg);
+            }
+        }
+
+        function applyBoardBackground(bg) {
+            const leftContainer = document.getElementById('left-container');
+            if (!leftContainer) return;
+
+            document.body.style.backgroundImage = 'none';
+            document.body.style.backgroundColor = '#120A21';
+
+            if (!bg || bg === 'default' || bg === 'MĐ' || bg === 'mặc định' || bg === 'none') {
+                leftContainer.style.backgroundImage = 'none';
+                leftContainer.style.backgroundColor = '#120A21';
+                leftContainer.style.backgroundAttachment = '';
+                leftContainer.style.backgroundSize = '';
+                leftContainer.style.backgroundPosition = '';
+                leftContainer.style.backgroundRepeat = '';
+            } else {
+                let bgFile = String(bg).trim();
+                if (!bgFile.toLowerCase().endsWith('.jpg') && !bgFile.toLowerCase().endsWith('.png')) {
+                    bgFile += '.jpg';
+                }
+                leftContainer.style.backgroundImage = `url("${encodeURI(bgFile)}")`;
+                leftContainer.style.backgroundSize = 'cover';
+                leftContainer.style.backgroundPosition = 'center center';
+                leftContainer.style.backgroundRepeat = 'no-repeat';
+                leftContainer.style.backgroundColor = 'transparent';
             }
         }
 
         async function init() {
             createBoard();
 
+            const initBg = localStorage.getItem('wheel_board_background_' + roomId) || localStorage.getItem('wheel_board_background');
+            if (initBg) {
+                applyBoardBackground(initBg);
+            }
+
+            window.addEventListener('storage', (e) => {
+                if (e.key === 'wheel_board_background' || (roomId && e.key === 'wheel_board_background_' + roomId)) {
+                    applyBoardBackground(e.newValue);
+                }
+            });
+
+            try {
+                const bc = new BroadcastChannel('wheel_game_channel');
+                bc.onmessage = (event) => {
+                    if (event.data && event.data.type === 'SET_BOARD_BACKGROUND') {
+                        if (!event.data.roomId || !roomId || String(event.data.roomId) === String(roomId)) {
+                            applyBoardBackground(event.data.bg);
+                        }
+                    }
+                };
+            } catch (e) {}
+
+            try {
+                db.channel('wheel_room_common')
+                    .on('broadcast', { event: 'set_board_background' }, payload => {
+                        if (payload && payload.payload && payload.payload.bg !== undefined) {
+                            if (!payload.payload.roomId || !roomId || String(payload.payload.roomId) === String(roomId)) {
+                                applyBoardBackground(payload.payload.bg);
+                            }
+                        }
+                    })
+                    .subscribe();
+            } catch (e) {}
+
+            if (roomId) {
+                try {
+                    db.channel(`room_${roomId}`)
+                        .on('broadcast', { event: 'set_board_background' }, payload => {
+                            if (payload && payload.payload && payload.payload.bg !== undefined) {
+                                if (!payload.payload.roomId || !roomId || String(payload.payload.roomId) === String(roomId)) {
+                                    applyBoardBackground(payload.payload.bg);
+                                }
+                            }
+                        })
+                        .subscribe();
+                } catch (e) {}
+            }
+
             // Lấy dữ liệu ban đầu khi vừa load trang
             const { data } = await db.from('wheel_game').select('*').eq('room_id', getRoomFilterValue()).maybeSingle();
             if (data) {
+                if (data.board_background) {
+                    applyBoardBackground(data.board_background);
+                }
                 const revealed = data.revealed_chars ? data.revealed_chars.split(',').map(s => s.trim()).filter(Boolean) : [];
                 const layoutData = parseBoardLayout(data.board_layout);
                 const markedPositions = parsePosList(data.marked_positions);
@@ -786,7 +892,7 @@
                 );
 
                 if (data.border_color) {
-                    applyBorderColor(data.border_color);
+                    handleBorderColorAndBg(data.border_color);
                 }
 
                 updateScores(data);
@@ -804,13 +910,24 @@
             }
 
             // Lắng nghe thay đổi thời gian thực từ Supabase
-            db.channel(`player2_channel_${roomId}_${Date.now()}`).on('postgres_changes', {
-                event: 'UPDATE',
-                schema: 'public',
-                table: 'wheel_game',
-                filter: `room_id=eq.${encodeURIComponent(String(roomId))}`
-            }, payload => {
-                const newData = payload.new;
+            db.channel(`player2_channel_${roomId}_${Date.now()}`)
+                .on('broadcast', { event: 'set_board_background' }, payload => {
+                    if (payload && payload.payload && payload.payload.bg !== undefined) {
+                        if (!payload.payload.roomId || !roomId || String(payload.payload.roomId) === String(roomId)) {
+                            applyBoardBackground(payload.payload.bg);
+                        }
+                    }
+                })
+                .on('postgres_changes', {
+                    event: 'UPDATE',
+                    schema: 'public',
+                    table: 'wheel_game',
+                    filter: `room_id=eq.${encodeURIComponent(String(roomId))}`
+                }, payload => {
+                    const newData = payload.new;
+                    if ('board_background' in newData) {
+                        applyBoardBackground(newData.board_background);
+                    }
 
                 if ('current_sound' in newData) {
                     handleSoundSync(newData.current_sound);
@@ -873,7 +990,7 @@
                 }
 
                 if (newData.border_color) {
-                    applyBorderColor(newData.border_color);
+                    handleBorderColorAndBg(newData.border_color);
                 }
 
                 updateScores(newData);
@@ -906,7 +1023,7 @@
                         }
                         updateBuzzerUI(data);
                         if (data.border_color) {
-                            applyBorderColor(data.border_color);
+                            handleBorderColorAndBg(data.border_color);
                         }
                     }
                 } catch (e) {
