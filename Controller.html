@@ -1212,7 +1212,6 @@
         }
 
         function refreshCellControlGrid() {
-            const normUsed = new Set((usedChars || []).filter(Boolean).map(c => c.toUpperCase()));
             for (let pos = 1; pos <= 52; pos++) {
                 const btn = document.getElementById("cell-ctrl-btn-" + pos);
                 if (!btn) continue;
@@ -1233,8 +1232,7 @@
                     btn.classList.add("has-char");
                     btn.innerText = ch.toUpperCase();
                     btn.title = "Ô " + pos + ": " + ch;
-                    const normCh = ch.normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase();
-                    const isRev = cellRevealedPosSet.has(pos) || (!decoding && (cellIsFullReveal || normUsed.has(normCh)));
+                    const isRev = cellRevealedPosSet.has(pos) || (!decoding && cellIsFullReveal);
                     if (isRev) {
                         btn.classList.add("is-revealed");
                     } else if (cellMarkedSet.has(pos)) {
@@ -1988,6 +1986,9 @@
                         await db.from('wheel_game').update({
                             marked_positions: marked.join(',')
                         }).eq('room_id', currentRoomId);
+                        cellMarkedSet = new Set(marked);
+                        cellRevealedPosSet = new Set(revPos);
+                        refreshCellControlGrid();
 
                         if (soundStep1 && soundStep1 !== 'none') {
                             triggerSound(soundStep1);
@@ -2006,6 +2007,9 @@
                                 marked_positions: marked.join(','),
                                 revealed_positions: revPos.join(',')
                             }).eq('room_id', currentRoomId);
+                            cellMarkedSet = new Set(marked);
+                            cellRevealedPosSet = new Set(revPos);
+                            refreshCellControlGrid();
 
                             if (soundStep2 && soundStep2 !== 'none') {
                                 triggerSound(soundStep2);
