@@ -300,10 +300,130 @@
             revealedPositions: []
         };
 
-        // Các biến phục vụ đồng hồ đếm ngược
-        let localCountdownInterval = null;
-        let currentSeconds = 45;
-        let isTimerRunning = false;
+
+        let syncedTimerValue = 45;
+        let syncedTimerRunning = false;
+        let localTimerInterval = null;
+        let localTimerEndMs = 0;
+        let lastTimerSeq = -1;
+        let lastTimerSessionId = null;
+        let lastBroadcastTimerAt = 0;
+        let lastSeenDbTimer = null;
+        let lastDbDecreaseAt = 0;
+        let timerSource = 'none';
+
+        function renderTimerValue(sec) {
+            const val = Math.max(0, parseInt(sec, 10) || 0);
+            const el = document.getElementById('board-countdown');
+            if (el) el.innerText = String(val);
+        }
+
+        function stopLocalTimer() {
+            if (localTimerInterval) {
+                clearInterval(localTimerInterval);
+                localTimerInterval = null;
+            }
+            syncedTimerRunning = false;
+        }
+
+        function startLocalTimer(fromSeconds, source) {
+            const startVal = Math.max(0, parseInt(fromSeconds, 10) || 0);
+            syncedTimerValue = startVal;
+            renderTimerValue(startVal);
+            if (startVal <= 0) {
+                stopLocalTimer();
+                return;
+            }
+            timerSource = source;
+            syncedTimerRunning = true;
+            localTimerEndMs = Date.now() + startVal * 1000;
+            if (localTimerInterval) clearInterval(localTimerInterval);
+            localTimerInterval = setInterval(() => {
+                if (!syncedTimerRunning) {
+                    stopLocalTimer();
+                    return;
+                }
+                if (timerSource === 'db' && (Date.now() - lastDbDecreaseAt > 2600)) {
+                    stopLocalTimer();
+                    return;
+                }
+                const remaining = Math.max(0, Math.ceil((localTimerEndMs - Date.now()) / 1000));
+                if (remaining !== syncedTimerValue) {
+                    syncedTimerValue = remaining;
+                    renderTimerValue(remaining);
+                }
+                if (remaining <= 0) {
+                    stopLocalTimer();
+                }
+            }, 200);
+        }
+
+        function handleTimerBroadcast(payload) {
+            if (!payload) return;
+            if (payload.roomId && roomId && String(payload.roomId) !== String(roomId)) return;
+            if (payload.sessionId && payload.sessionId !== lastTimerSessionId) {
+                lastTimerSessionId = payload.sessionId;
+                lastTimerSeq = -1;
+            }
+            const seq = typeof payload.seq === 'number' ? payload.seq : -1;
+            if (seq >= 0 && lastTimerSeq >= 0 && seq <= lastTimerSeq) {
+                return;
+            }
+            if (seq >= 0) lastTimerSeq = seq;
+            lastBroadcastTimerAt = Date.now();
+
+            const sec = parseInt(payload.timer, 10);
+            if (isNaN(sec)) return;
+            if (payload.running && sec > 0) {
+                startLocalTimer(sec, 'broadcast');
+            } else {
+                stopLocalTimer();
+                syncedTimerValue = Math.max(0, sec);
+                renderTimerValue(syncedTimerValue);
+            }
+        }
+
+        function handleTimerFromDb(dbTimer) {
+            if (dbTimer === undefined || dbTimer === null) return;
+            const dbSec = parseInt(dbTimer, 10);
+            if (isNaN(dbSec)) return;
+
+            const broadcastActive = (Date.now() - lastBroadcastTimerAt) < 2500;
+            if (broadcastActive) {
+                lastSeenDbTimer = dbSec;
+                if (Math.abs(dbSec - syncedTimerValue) > 2) {
+                    syncedTimerValue = dbSec;
+                    renderTimerValue(dbSec);
+                    if (dbSec <= 0) stopLocalTimer();
+                }
+                return;
+            }
+
+            if (lastSeenDbTimer === null) {
+                lastSeenDbTimer = dbSec;
+                syncedTimerValue = dbSec;
+                renderTimerValue(dbSec);
+                return;
+            }
+
+            if (dbSec !== lastSeenDbTimer) {
+                const prev = lastSeenDbTimer;
+                lastSeenDbTimer = dbSec;
+                if (dbSec <= 0) {
+                    stopLocalTimer();
+                    syncedTimerValue = 0;
+                    renderTimerValue(0);
+                } else if (dbSec < prev && (prev - dbSec) <= 3) {
+                    lastDbDecreaseAt = Date.now();
+                    startLocalTimer(dbSec, 'db');
+                } else {
+                    stopLocalTimer();
+                    syncedTimerValue = dbSec;
+                    renderTimerValue(dbSec);
+                }
+            }
+        }
+
 
         // Quản lý âm thanh toàn cục
         let audioContextUnlocked = false;
@@ -379,19 +499,6 @@
             }
         }
 
-        function startLocalCountdown() {
-            clearInterval(localCountdownInterval);
-            localCountdownInterval = setInterval(() => {
-                if (currentSeconds > 0) {
-                    currentSeconds--;
-                    updateTimerUI(currentSeconds);
-                } else {
-                    clearInterval(localCountdownInterval);
-                    isTimerRunning = false;
-                }
-            }, 1000);
-        }
-
         function updateTimerUI(seconds) {
             const timerBox = document.getElementById('board-countdown');
             if (!timerBox) return;
@@ -399,37 +506,6 @@
             timerBox.innerText = seconds;
             timerBox.style.setProperty('background', '#ff00ff', 'important');
             timerBox.style.setProperty('color', '#000000', 'important');
-        }
-
-        function handleTimerSync(dbTimer, dbTimerRunning) {
-            if (dbTimer === undefined || dbTimer === null) return;
-            const targetSec = parseInt(dbTimer, 10);
-            if (isNaN(targetSec)) return;
-
-            const targetRunning = (dbTimerRunning === true || dbTimerRunning === 'true' || dbTimerRunning === 1);
-
-            if (!targetRunning) {
-                clearInterval(localCountdownInterval);
-                localCountdownInterval = null;
-                isTimerRunning = false;
-                currentSeconds = targetSec;
-                updateTimerUI(currentSeconds);
-                return;
-            }
-
-            if (targetRunning) {
-                const isTimeMismatched = Math.abs(currentSeconds - targetSec) > 1;
-                const isNewRoundReset = (targetSec === 45 || targetSec === 30 || targetSec === 15 || targetSec === 10);
-
-                if (!isTimerRunning || isTimeMismatched || isNewRoundReset) {
-                    currentSeconds = targetSec;
-                    updateTimerUI(currentSeconds);
-                    isTimerRunning = true;
-                    if (currentSeconds > 0) {
-                        startLocalCountdown();
-                    }
-                }
-            }
         }
 
         function parseBoardLayout(val) {
@@ -669,7 +745,7 @@
                 if (data.board_background) {
                     applyBoardBackground(data.board_background);
                 }
-                handleTimerSync(data.timer, data.timer_running);
+                handleTimerFromDb(data.timer);
 
                 // Đồng bộ trạng thái tín hiệu âm thanh ban đầu từ database khi vừa mở trang lên
                 if (data.current_sound) {
@@ -722,6 +798,8 @@
                         if (!event.data.roomId || !roomId || String(event.data.roomId) === String(roomId)) {
                             applyBoardBackground(event.data.bg);
                         }
+                    } else if (event.data && event.data.type === 'TIMER_SYNC') {
+                        handleTimerBroadcast(event.data);
                     }
                 };
             } catch (e) {}
@@ -734,15 +812,23 @@
                 }
             };
 
+            const onTimerBroadcast = payload => {
+                if (payload && payload.payload) {
+                    handleTimerBroadcast(payload.payload);
+                }
+            };
+
             db.channel('wheel_game_bg_realtime_' + roomId)
                 .on('broadcast', { event: 'set_board_background' }, onBgBroadcast)
+                .on('broadcast', { event: 'timer_sync' }, onTimerBroadcast)
                 .subscribe();
 
             db.channel('wheel_room_common')
                 .on('broadcast', { event: 'set_board_background' }, onBgBroadcast)
+                .on('broadcast', { event: 'timer_sync' }, onTimerBroadcast)
                 .subscribe();
 
-            db.channel('puzzle_realtime')
+            db.channel('puzzle_realtime_' + roomId + '_' + Date.now())
                 .on('broadcast', { event: 'set_board_background' }, onBgBroadcast)
                 .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'wheel_game', filter: `room_id=eq.${encodeURIComponent(String(roomId))}` }, payload => {
                     const data = payload.new;
@@ -758,10 +844,8 @@
                         handleSoundSync(data.current_sound);
                     }
 
-                    if ('timer' in data || 'timer_running' in data) {
-                        const nextTimer = 'timer' in data ? data.timer : currentSeconds;
-                        const nextRunning = 'timer_running' in data ? data.timer_running : isTimerRunning;
-                        handleTimerSync(nextTimer, nextRunning);
+                    if ('timer' in data) {
+                        handleTimerFromDb(data.timer);
                     }
 
                     const modeScore = data.score_display_mode || 'round';
@@ -819,6 +903,20 @@
                     applyLights(data);
                 })
                 .subscribe();
+
+            setInterval(async () => {
+                try {
+                    const { data } = await db.from('wheel_game')
+                        .select('timer')
+                        .eq('room_id', getRoomFilterValue())
+                        .maybeSingle();
+                    if (data && data.timer !== undefined) {
+                        handleTimerFromDb(data.timer);
+                    }
+                } catch (e) {
+                    console.error('Puzzleboard timer poll error:', e);
+                }
+            }, 500);
         };
 
         function applyLights(data) {

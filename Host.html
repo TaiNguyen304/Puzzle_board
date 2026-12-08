@@ -549,7 +549,7 @@
             return /^\d+$/.test(normalized) ? Number(normalized) : normalized;
         }
 
-        const VIETNAMESE_ALPHABET = "AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY".split('');
+        const VIETNAMESE_ALPHABET = "AĂÂBCDĐEÊFGHIJKLMNOÔƠPQRSTUƯVWXYZ".split('');
 
         let boardStateCache = {
             puzzle_text: '',
@@ -983,9 +983,8 @@
 
             updateBuzzerUI(boardStateCache.buzzer_player);
 
-            const timerDisplay = document.getElementById('host-timer');
-            if (timerDisplay && newData.timer !== undefined) {
-                timerDisplay.innerText = newData.timer || '0';
+            if (newData.timer !== undefined) {
+                handleTimerFromDb(newData.timer);
             }
         }
 
@@ -1076,6 +1075,8 @@
                         if (!event.data.roomId || !roomId || String(event.data.roomId) === String(roomId)) {
                             applyBoardBackground(event.data.bg);
                         }
+                    } else if (event.data && event.data.type === 'TIMER_SYNC') {
+                        handleTimerBroadcast(event.data);
                     }
                 };
             } catch (e) {}
@@ -1088,12 +1089,20 @@
                 }
             };
 
+            const onTimerBroadcast = payload => {
+                if (payload && payload.payload) {
+                    handleTimerBroadcast(payload.payload);
+                }
+            };
+
             db.channel('wheel_game_bg_realtime_' + roomId)
                 .on('broadcast', { event: 'set_board_background' }, onBgBroadcast)
+                .on('broadcast', { event: 'timer_sync' }, onTimerBroadcast)
                 .subscribe();
 
             db.channel('wheel_room_common')
                 .on('broadcast', { event: 'set_board_background' }, onBgBroadcast)
+                .on('broadcast', { event: 'timer_sync' }, onTimerBroadcast)
                 .subscribe();
 
             const { data } = await db.from('wheel_game').select('*').eq('room_id', getRoomFilterValue()).maybeSingle();
@@ -1115,7 +1124,7 @@
                 applyLightStyles(data);
             }
 
-            db.channel('host_share').on('postgres_changes', {
+            db.channel('host_share_' + roomId + '_' + Date.now()).on('postgres_changes', {
                 event: 'UPDATE',
                 schema: 'public',
                 table: 'wheel_game',
@@ -1154,11 +1163,8 @@
             setInterval(async () => {
                 try {
                     const { data } = await db.from('wheel_game').select('timer').eq('room_id', getRoomFilterValue()).maybeSingle();
-                    if (data) {
-                        const timerDisplay = document.getElementById('host-timer');
-                        if (timerDisplay) {
-                            timerDisplay.innerText = String(data.timer || '0');
-                        }
+                    if (data && data.timer !== undefined) {
+                        handleTimerFromDb(data.timer);
                     }
                 } catch (e) {
                     console.error('Timer poll error:', e);
@@ -1168,6 +1174,130 @@
 
         window.onload = init;
         let lastBuzzerState = 0;
+
+        let syncedTimerValue = 45;
+        let syncedTimerRunning = false;
+        let localTimerInterval = null;
+        let localTimerEndMs = 0;
+        let lastTimerSeq = -1;
+        let lastTimerSessionId = null;
+        let lastBroadcastTimerAt = 0;
+        let lastSeenDbTimer = null;
+        let lastDbDecreaseAt = 0;
+        let timerSource = 'none';
+
+        function renderTimerValue(sec) {
+            const val = Math.max(0, parseInt(sec, 10) || 0);
+            const el = document.getElementById('host-timer');
+            if (el) el.innerText = String(val);
+        }
+
+        function stopLocalTimer() {
+            if (localTimerInterval) {
+                clearInterval(localTimerInterval);
+                localTimerInterval = null;
+            }
+            syncedTimerRunning = false;
+        }
+
+        function startLocalTimer(fromSeconds, source) {
+            const startVal = Math.max(0, parseInt(fromSeconds, 10) || 0);
+            syncedTimerValue = startVal;
+            renderTimerValue(startVal);
+            if (startVal <= 0) {
+                stopLocalTimer();
+                return;
+            }
+            timerSource = source;
+            syncedTimerRunning = true;
+            localTimerEndMs = Date.now() + startVal * 1000;
+            if (localTimerInterval) clearInterval(localTimerInterval);
+            localTimerInterval = setInterval(() => {
+                if (!syncedTimerRunning) {
+                    stopLocalTimer();
+                    return;
+                }
+                if (timerSource === 'db' && (Date.now() - lastDbDecreaseAt > 2600)) {
+                    stopLocalTimer();
+                    return;
+                }
+                const remaining = Math.max(0, Math.ceil((localTimerEndMs - Date.now()) / 1000));
+                if (remaining !== syncedTimerValue) {
+                    syncedTimerValue = remaining;
+                    renderTimerValue(remaining);
+                }
+                if (remaining <= 0) {
+                    stopLocalTimer();
+                }
+            }, 200);
+        }
+
+        function handleTimerBroadcast(payload) {
+            if (!payload) return;
+            if (payload.roomId && roomId && String(payload.roomId) !== String(roomId)) return;
+            if (payload.sessionId && payload.sessionId !== lastTimerSessionId) {
+                lastTimerSessionId = payload.sessionId;
+                lastTimerSeq = -1;
+            }
+            const seq = typeof payload.seq === 'number' ? payload.seq : -1;
+            if (seq >= 0 && lastTimerSeq >= 0 && seq <= lastTimerSeq) {
+                return;
+            }
+            if (seq >= 0) lastTimerSeq = seq;
+            lastBroadcastTimerAt = Date.now();
+
+            const sec = parseInt(payload.timer, 10);
+            if (isNaN(sec)) return;
+            if (payload.running && sec > 0) {
+                startLocalTimer(sec, 'broadcast');
+            } else {
+                stopLocalTimer();
+                syncedTimerValue = Math.max(0, sec);
+                renderTimerValue(syncedTimerValue);
+            }
+        }
+
+        function handleTimerFromDb(dbTimer) {
+            if (dbTimer === undefined || dbTimer === null) return;
+            const dbSec = parseInt(dbTimer, 10);
+            if (isNaN(dbSec)) return;
+
+            const broadcastActive = (Date.now() - lastBroadcastTimerAt) < 2500;
+            if (broadcastActive) {
+                lastSeenDbTimer = dbSec;
+                if (Math.abs(dbSec - syncedTimerValue) > 2) {
+                    syncedTimerValue = dbSec;
+                    renderTimerValue(dbSec);
+                    if (dbSec <= 0) stopLocalTimer();
+                }
+                return;
+            }
+
+            if (lastSeenDbTimer === null) {
+                lastSeenDbTimer = dbSec;
+                syncedTimerValue = dbSec;
+                renderTimerValue(dbSec);
+                return;
+            }
+
+            if (dbSec !== lastSeenDbTimer) {
+                const prev = lastSeenDbTimer;
+                lastSeenDbTimer = dbSec;
+                if (dbSec <= 0) {
+                    stopLocalTimer();
+                    syncedTimerValue = 0;
+                    renderTimerValue(0);
+                } else if (dbSec < prev && (prev - dbSec) <= 3) {
+                    lastDbDecreaseAt = Date.now();
+                    startLocalTimer(dbSec, 'db');
+                } else {
+                    stopLocalTimer();
+                    syncedTimerValue = dbSec;
+                    renderTimerValue(dbSec);
+                }
+            }
+        }
+
 
         function playBuzzer() {
             const sound = document.getElementById('buzzerSound');

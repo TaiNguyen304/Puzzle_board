@@ -413,6 +413,55 @@
             font-size: 0.9rem;
             margin-top: 12px;
         }
+
+        .cell-ctrl-panel {
+            background: #1a0f30;
+            border: 1px solid var(--pink);
+            border-radius: 5px;
+            padding: 4px 6px;
+        }
+        .cell-ctrl-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            background: #0b0714;
+            padding: 4px;
+            border-radius: 4px;
+        }
+        .cell-ctrl-row {
+            display: grid;
+            grid-template-columns: repeat(14, 1fr);
+            gap: 2px;
+        }
+        .cell-ctrl-btn {
+            height: 22px;
+            padding: 0;
+            font-size: 0.72rem;
+            line-height: 1;
+            border-radius: 2px;
+            border: 1px solid #2b2b2b;
+            background: #141414;
+            color: #666;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cell-ctrl-btn.has-char {
+            background: #1f3526;
+            color: #ffffff;
+            border-color: #2e7d32;
+        }
+        .cell-ctrl-btn.is-marked {
+            background: #ffff00 !important;
+            color: #000000 !important;
+            border-color: #ff9900 !important;
+        }
+        .cell-ctrl-btn.is-revealed {
+            background: #39ff14 !important;
+            color: #000000 !important;
+            border-color: #00cc00 !important;
+        }
     </style>
 </head>
 
@@ -914,6 +963,11 @@
             <button style="background:blue; color:white; font-size:0.6rem; padding:3px 1px;" onclick="toggleDisplayScore('round')">HIỆN VÒNG</button>
             <button style="background:blue; color:white; font-size:0.6rem; padding:3px 1px;" onclick="toggleDisplayScore('total')">HIỆN TỔNG</button>
         </div>
+        <!-- ĐIỀU KHIỂN Ô CHỮ (52 Ô) -->
+        <div class="cell-ctrl-panel">
+            <h3 style="margin: 0 0 4px 0; font-size: 0.72rem; color: var(--pink); border-bottom: 1px solid #444; padding-bottom: 2px;">ĐIỀU KHIỂN Ô CHỮ</h3>
+            <div id="cell-control-grid" class="cell-ctrl-grid"></div>
+        </div>
     </div>
 
     <div id="mainModal" class="modal">
@@ -931,7 +985,7 @@
         var SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmZGd0ZGRlcmthZXJnaWpodWNiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg0NjM5MzksImV4cCI6MjA5NDAzOTkzOX0._BOLe4xH5ZuhfXfsdS63eY9N12wyomq58GG0toi1aIE';
         var db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-        const VIETNAMESE_ALPHABET = "AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY".split('');
+        const VIETNAMESE_ALPHABET = "AĂÂBCDĐEÊFGHIJKLMNOÔƠPQRSTUƯVWXYZ".split('');
         let excelData = [];
         let currentRoundData = null;
         let selectedRoundName = "";
@@ -949,8 +1003,227 @@
         const BLOCK_STARTS_14 = [2, 17, 32];
         let lastBuzzerState = 0;
 
+        const TIMER_SESSION_ID = Math.random().toString(36).slice(2) + "_" + Date.now();
+        let timerSeq = 0;
+        let timerTargetEndMs = 0;
+        let cellMarkedSet = new Set();
+        let cellRevealedPosSet = new Set();
+        let cellIsFullReveal = false;
+        let cellControlQueue = Promise.resolve();
+
+        function ensureRealtimeChannels() {
+            if (!window.commonRealtimeChannel) {
+                window.commonRealtimeChannel = db.channel("wheel_room_common");
+                window.commonRealtimeChannel.subscribe();
+            }
+            if (currentRoomId && !window.bgRealtimeChannel) {
+                window.bgRealtimeChannel = db.channel("wheel_game_bg_realtime_" + currentRoomId);
+                window.bgRealtimeChannel.subscribe();
+            }
+        }
+
+        function broadcastTimerState(seconds, running) {
+            const payload = {
+                roomId: currentRoomId,
+                timer: Math.max(0, parseInt(seconds, 10) || 0),
+                running: !!running,
+                seq: ++timerSeq,
+                sessionId: TIMER_SESSION_ID
+            };
+            try {
+                const bc = new BroadcastChannel("wheel_game_channel");
+                bc.postMessage({ type: "TIMER_SYNC", ...payload });
+            } catch (e) {}
+            try {
+                ensureRealtimeChannels();
+                if (window.commonRealtimeChannel) {
+                    window.commonRealtimeChannel.send({
+                        type: "broadcast",
+                        event: "timer_sync",
+                        payload
+                    });
+                }
+                if (window.bgRealtimeChannel) {
+                    window.bgRealtimeChannel.send({
+                        type: "broadcast",
+                        event: "timer_sync",
+                        payload
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function syncTimerToDbNonBlocking(updatePayload) {
+            if (!currentRoomId) return;
+            db.from("wheel_game")
+                .update(updatePayload)
+                .eq("room_id", currentRoomId)
+                .then(({ error }) => {
+                    if (error) console.error("Timer DB update error:", error);
+                });
+        }
+
+        function getCellControlChar(cellVal) {
+            if (cellVal == null || cellVal === "") return "";
+            if (typeof cellVal === "object") return String(cellVal.char || cellVal.v || "").trim();
+            return String(cellVal).trim();
+        }
+
+        function isCellControlDecoding(cellVal) {
+            return Boolean(cellVal && typeof cellVal === "object" && cellVal.isDecoding);
+        }
+
+        function initCellControlGrid() {
+            const grid = document.getElementById("cell-control-grid");
+            if (!grid) return;
+            grid.innerHTML = "";
+            const rows = [
+                { startPos: 1, count: 12, startCol: 2 },
+                { startPos: 13, count: 14, startCol: 1 },
+                { startPos: 27, count: 14, startCol: 1 },
+                { startPos: 41, count: 12, startCol: 2 }
+            ];
+            rows.forEach(({ startPos, count, startCol }) => {
+                const rowDiv = document.createElement("div");
+                rowDiv.className = "cell-ctrl-row";
+                for (let i = 0; i < count; i++) {
+                    const pos = startPos + i;
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.id = "cell-ctrl-btn-" + pos;
+                    btn.className = "cell-ctrl-btn";
+                    btn.innerText = "";
+                    if (i === 0 && startCol > 1) {
+                        btn.style.gridColumnStart = String(startCol);
+                    }
+                    btn.onclick = () => handleCellControlClick(pos);
+                    rowDiv.appendChild(btn);
+                }
+                grid.appendChild(rowDiv);
+            });
+            refreshCellControlGrid();
+        }
+
+        function syncCellControlFromRow(row) {
+            if (!row) return;
+            if (row.marked_positions !== undefined) {
+                cellMarkedSet = new Set(String(row.marked_positions || "").split(",").filter(Boolean).map(Number));
+            }
+            if (row.revealed_positions !== undefined) {
+                cellRevealedPosSet = new Set(String(row.revealed_positions || "").split(",").filter(Boolean).map(Number));
+            }
+            if (row.is_full_reveal !== undefined) {
+                cellIsFullReveal = !!row.is_full_reveal;
+            }
+            refreshCellControlGrid();
+        }
+
+        function refreshCellControlGrid() {
+            const normUsed = new Set((usedChars || []).filter(Boolean).map(c => c.toUpperCase()));
+            for (let pos = 1; pos <= 52; pos++) {
+                const btn = document.getElementById("cell-ctrl-btn-" + pos);
+                if (!btn) continue;
+                btn.classList.remove("has-char", "is-marked", "is-revealed");
+
+                let ch = "";
+                let decoding = false;
+                if (currentLayout && typeof positionToRC === "function") {
+                    const rc = positionToRC(pos);
+                    if (rc && currentLayout[rc.r]) {
+                        const cellVal = currentLayout[rc.r][rc.c];
+                        ch = getCellControlChar(cellVal);
+                        decoding = isCellControlDecoding(cellVal);
+                    }
+                }
+
+                if (ch) {
+                    btn.classList.add("has-char");
+                    btn.innerText = ch.toUpperCase();
+                    btn.title = "Ô " + pos + ": " + ch;
+                    const normCh = ch.normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase();
+                    const isRev = cellRevealedPosSet.has(pos) || (!decoding && (cellIsFullReveal || normUsed.has(normCh)));
+                    if (isRev) {
+                        btn.classList.add("is-revealed");
+                    } else if (cellMarkedSet.has(pos)) {
+                        btn.classList.add("is-marked");
+                    }
+                } else {
+                    btn.innerText = "";
+                    btn.title = "Ô " + pos + " (Trống)";
+                    if (cellRevealedPosSet.has(pos)) {
+                        btn.classList.add("is-revealed");
+                    } else if (cellMarkedSet.has(pos)) {
+                        btn.classList.add("is-marked");
+                    }
+                }
+            }
+        }
+
+        function handleCellControlClick(pos) {
+            cellControlQueue = cellControlQueue.then(() => executeCellControlClick(pos)).catch(err => {
+                console.error("Lỗi điều khiển ô chữ:", err);
+            });
+        }
+
+        async function executeCellControlClick(pos) {
+            if (!currentRoomId || !currentLayout) return;
+            const rc = positionToRC(pos);
+            if (!rc) return;
+            const cellVal = currentLayout[rc.r] ? currentLayout[rc.r][rc.c] : null;
+            const ch = getCellControlChar(cellVal);
+            if (!ch) return;
+
+            const { data: row } = await db.from("wheel_game")
+                .select("marked_positions, revealed_positions")
+                .eq("room_id", currentRoomId)
+                .maybeSingle();
+
+            let marked = (row && row.marked_positions) ? row.marked_positions.split(",").filter(Boolean).map(Number) : [];
+            let revPos = (row && row.revealed_positions) ? row.revealed_positions.split(",").filter(Boolean).map(Number) : [];
+
+            const soundStep1 = document.getElementById("select-sound-step1")?.value;
+            const soundStep2 = document.getElementById("select-sound-step2")?.value;
+
+            if (revPos.includes(pos)) {
+                cellMarkedSet = new Set(marked);
+                cellRevealedPosSet = new Set(revPos);
+                refreshCellControlGrid();
+                return;
+            }
+
+            if (!marked.includes(pos)) {
+                // Bấm lần 1: tương tự Mở lần 1 nhưng chỉ dành cho ô đó
+                marked.push(pos);
+                await db.from("wheel_game").update({
+                    marked_positions: marked.join(",")
+                }).eq("room_id", currentRoomId);
+
+                if (soundStep1 && soundStep1 !== "none") {
+                    triggerSound(soundStep1);
+                }
+            } else {
+                // Bấm lần 2: tương tự Mở lần 2 nhưng chỉ dành cho ô đó
+                revPos.push(pos);
+                marked = marked.filter(p => p !== pos);
+                await db.from("wheel_game").update({
+                    marked_positions: marked.join(","),
+                    revealed_positions: revPos.join(",")
+                }).eq("room_id", currentRoomId);
+
+                if (soundStep2 && soundStep2 !== "none") {
+                    triggerSound(soundStep2);
+                }
+            }
+
+            cellMarkedSet = new Set(marked);
+            cellRevealedPosSet = new Set(revPos);
+            refreshCellControlGrid();
+        }
+
+
         window.onload = async () => {
             initCustomBoardGrid();
+            initCellControlGrid();
             renderKeyboard();
             const urlParams = new URLSearchParams(window.location.search);
             const rId = urlParams.get('roomid') || '1000';
@@ -983,6 +1256,8 @@
                 filter: 'room_id=eq.' + currentRoomId
             }, payload => {
                 const newData = payload.new;
+                if ('board_layout' in newData) { try { currentLayout = JSON.parse(newData.board_layout); } catch (e) {} refreshCellControlGrid(); }
+                if ('marked_positions' in newData || 'revealed_positions' in newData || 'is_full_reveal' in newData) { syncCellControlFromRow(newData); }
                 if (!('buzzer_player' in newData)) return;
                 const bp = newData.buzzer_player;
                 const hasBuzzed = (bp !== null && bp !== undefined && String(bp).trim() !== '' && bp !== 0 && bp !== '0');
@@ -1138,6 +1413,7 @@
                 updateScoreUI();
                 renderKeyboard();
                 if ('buzzer_player' in data) lastBuzzerState = data.buzzer_player;
+                syncCellControlFromRow(data);
             }
         }
 
@@ -1233,7 +1509,7 @@
                 }
             } else {
                 const actions = `
-            <button onclick="loadFixedPuzzle()" style="background: var(--pink);color: white; width: 100%; padding: 15px; margin-bottom: 10px;">Ô CHỮ CỐ ĐỊNH</button>
+            <button onclick="loadFixedPuzzle()" style="background: var(--pink);color: black; width: 100%; padding: 15px; margin-bottom: 10px;">Ô CHỮ CỐ ĐỊNH</button>
             <button onclick="showCategoryPicker()" style="background: red;color: white; width: 100%; padding: 15px;">CHỌN 1 TRONG 3 CHỦ ĐỀ</button>
         `;
                 showPopup(roundName, "Lựa chọn chế độ:", actions);
@@ -1289,6 +1565,7 @@
                 document.getElementById('st-round').innerText = selectedRoundName;
                 document.getElementById('st-cat').innerText = cat;
                 document.getElementById('st-puz').innerText = rawText;
+                cellMarkedSet = new Set(); cellRevealedPosSet = new Set(); cellIsFullReveal = false; refreshCellControlGrid();
                 renderKeyboard();
                 triggerSelectedOpenWordSound();
             }
@@ -1390,6 +1667,7 @@
             }
 
             await db.from('wheel_game').update({ pending_positions: '' }).eq('room_id', currentRoomId);
+            cellMarkedSet = new Set(marked); cellRevealedPosSet = new Set(revPos); refreshCellControlGrid();
         }
 
         async function quickStart() {
@@ -1523,29 +1801,46 @@
         }
 
         function startCountdown() {
-            if (countdownInterval) clearInterval(countdownInterval);
-            countdownInterval = setInterval(async () => {
-                if (countdownValue > 0) {
-                    countdownValue--;
-                    document.getElementById('st-timer').innerText = countdownValue;
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+            }
+            if (countdownValue <= 0) {
+                broadcastTimerState(0, false);
+                return;
+            }
+            timerTargetEndMs = Date.now() + countdownValue * 1000;
+            broadcastTimerState(countdownValue, true);
+            syncTimerToDbNonBlocking({ timer: countdownValue });
+
+            countdownInterval = setInterval(() => {
+                const nextVal = Math.max(0, Math.ceil((timerTargetEndMs - Date.now()) / 1000));
+                if (nextVal !== countdownValue) {
+                    countdownValue = nextVal;
+                    const timerEl = document.getElementById('st-timer');
+                    if (timerEl) timerEl.innerText = countdownValue;
 
                     if (countdownValue === 0) {
                         quickStop();
-                        await db.from('wheel_game').update({
+                        broadcastTimerState(0, false);
+                        syncTimerToDbNonBlocking({
                             timer: 0,
                             is_buzzer_locked: true
-                        }).eq('room_id', currentRoomId);
+                        });
                     } else {
-                        await db.from('wheel_game').update({ timer: countdownValue }).eq('room_id', currentRoomId);
+                        broadcastTimerState(countdownValue, true);
+                        syncTimerToDbNonBlocking({ timer: countdownValue });
                     }
-                } else {
-                    clearInterval(countdownInterval);
                 }
-            }, 1000);
+            }, 200);
         }
 
         function stopCountdown() {
-            if (countdownInterval) clearInterval(countdownInterval);
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+            }
+            broadcastTimerState(countdownValue, false);
         }
 
         async function resetCountdown() {
@@ -1558,7 +1853,10 @@
         async function setTimer(seconds) {
             countdownValue = seconds;
             document.getElementById('st-timer').innerText = countdownValue;
-            stopCountdown();
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+            }
             await db.from('wheel_game').update({ timer: countdownValue }).eq('room_id', currentRoomId);
 
             if (seconds === 30) {
@@ -1664,6 +1962,7 @@
                 updateData.border_color = 'rgb(0,255,0)';
             }
             await db.from('wheel_game').update(updateData).eq('room_id', currentRoomId);
+            cellIsFullReveal = true; refreshCellControlGrid();
             renderKeyboard();
         }
 
@@ -1677,6 +1976,7 @@
                 border_color: 'rgb(128,0,128)'
             }).eq('room_id', currentRoomId);
             usedChars = []; currentLayout = null; currentPuzzleRaw = "";
+            cellMarkedSet = new Set(); cellRevealedPosSet = new Set(); cellIsFullReveal = false; refreshCellControlGrid();
             document.getElementById('st-puz').innerText = "-";
             document.getElementById('st-cat').innerText = "-";
             renderKeyboard();
@@ -1785,6 +2085,7 @@
                 kb.appendChild(btn);
             });
             renderRestoreLetters();
+            refreshCellControlGrid();
         }
 
         function showPopup(title, message, actionsHtml = "") {
@@ -1929,26 +2230,32 @@
 
         async function addRoundToTotal(p) {
             scores[p].total += (scores[p].round || 0);
+            const freqEl = document.getElementById(`freq-${p}`);
+            if (freqEl) freqEl.value = "1";
             await syncScores();
         }
 
         async function addScore(p, t) {
             const baseVal = parseInt(document.getElementById(`input-${p}`).value.replace(/\./g, "")) || 0;
-            const freq = parseInt(document.getElementById(`freq-${p}`)?.value) || 1;
+            const freqEl = document.getElementById(`freq-${p}`);
+            const freq = parseInt(freqEl?.value) || 1;
             const val = baseVal * freq;
             scores[p][t] += val;
 
-            // Textbox nhập điểm không tự xóa nữa
+            // Textbox nhập điểm không tự xóa nữa, đặt lại tần số về 1
+            if (freqEl) freqEl.value = "1";
 
             await syncScores();
         }
         async function subScore(p, t) {
             const baseVal = parseInt(document.getElementById(`input-${p}`).value.replace(/\./g, "")) || 0;
-            const freq = parseInt(document.getElementById(`freq-${p}`)?.value) || 1;
+            const freqEl = document.getElementById(`freq-${p}`);
+            const freq = parseInt(freqEl?.value) || 1;
             const val = baseVal * freq;
             scores[p][t] -= val;
 
-            // Textbox nhập điểm không tự xóa nữa
+            // Textbox nhập điểm không tự xóa nữa, đặt lại tần số về 1
+            if (freqEl) freqEl.value = "1";
 
             await syncScores();
         }
@@ -2095,6 +2402,8 @@
             if (!error) {
                 if (document.getElementById('st-puz')) document.getElementById('st-puz').innerText = rawText || "-";
                 if (document.getElementById('st-cat')) document.getElementById('st-cat').innerText = "-";
+                cellMarkedSet = new Set(); cellRevealedPosSet = new Set(); cellIsFullReveal = false;
+                if (typeof refreshCellControlGrid === 'function') refreshCellControlGrid();
                 if (typeof renderKeyboard === 'function') renderKeyboard();
                 showPopup("Thành công", "Đã lưu text lên bảng ô chữ!");
             } else {
@@ -2123,6 +2432,7 @@
             }).eq('room_id', currentRoomId);
 
             if (!error) {
+                cellRevealedPosSet = new Set(activePositions); cellIsFullReveal = true; refreshCellControlGrid();
                 if (document.getElementById('st-puz')) document.getElementById('st-puz').innerText = rawText || "-";
                 showPopup("Thành công", "Đã hiện text lên bảng ô chữ ở tất cả các màn!");
             } else {
