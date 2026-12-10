@@ -316,23 +316,99 @@
             margin-bottom: 6px;
         }
 
+        .room-btn-row {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+            margin-bottom: 6px;
+        }
         .btn-create-room {
             background-color: #ff0000;
             color: #ffffff;
             font-weight: bold;
             font-size: 0.82rem;
-            width: 100%;
-            padding: 6px 8px;
+            flex: 1;
+            width: 50%;
+            padding: 6px 4px;
             border: none;
             border-radius: 4px;
             cursor: pointer;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            margin-bottom: 6px;
+            margin-bottom: 0;
         }
-
         .btn-create-room:hover {
             background-color: #ffa500;
+        }
+        .btn-rejoin-room {
+            background-color: #800080;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 0.82rem;
+            flex: 1;
+            width: 50%;
+            padding: 6px 4px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0;
+        }
+        .btn-rejoin-room:hover {
+            background-color: #a000a0;
+        }
+        .rejoin-input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 2px solid #ff00cc;
+            background: #111;
+            color: #ffff00;
+            font-size: 1.2rem;
+            text-align: center;
+            letter-spacing: 3px;
+            outline: none;
+            margin-bottom: 10px;
+        }
+        .rejoin-error {
+            color: #ff4444;
+            font-size: 0.9rem;
+            min-height: 20px;
+            margin-bottom: 12px;
+        }
+        .rejoin-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        .btn-rejoin-confirm {
+            background-color: #008000;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 22px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            flex: 1;
+        }
+        .btn-rejoin-confirm:hover {
+            opacity: 0.9;
+        }
+        .btn-rejoin-cancel {
+            background-color: #0000ff;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 22px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            flex: 1;
+        }
+        .btn-rejoin-cancel:hover {
+            opacity: 0.9;
         }
 
         .room-info-box {
@@ -478,7 +554,10 @@
         <div class="room-panel">
             <div class="room-title">TẠO PHÒNG VÀ MẬT KHẨU</div>
 
-            <button class="btn-create-room" onclick="generateRoomAndPasswords()">TẠO PHÒNG</button>
+            <div class="room-btn-row">
+                <button class="btn-create-room" onclick="generateRoomAndPasswords()">TẠO PHÒNG</button>
+                <button class="btn-rejoin-room" onclick="openRejoinRoomPopup()">VÀO LẠI PHÒNG</button>
+            </div>
 
             <div id="room-info-display" class="room-info-box">
                 <div class="status-text">ĐÃ TẠO PHÒNG THÀNH CÔNG!</div>
@@ -1070,6 +1149,19 @@
         </div>
     </div>
 
+    <div id="rejoinRoomModal" class="modal">
+        <div class="modal-content">
+            <h2 style="color: var(--pink); margin-top: 0;">VÀO LẠI PHÒNG</h2>
+            <div style="font-size: 0.95rem; margin-bottom: 12px; color: #fff;">Nhập mã phòng (6 chữ số):</div>
+            <input type="text" id="rejoin-room-input" class="rejoin-input" maxlength="6" inputmode="numeric" placeholder="000000" onkeydown="if(event.key==='Enter') confirmRejoinRoom(); if(event.key==='Escape') closeRejoinRoomPopup();" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 6);">
+            <div id="rejoin-room-error" class="rejoin-error"></div>
+            <div class="rejoin-actions">
+                <button id="rejoin-confirm-btn" class="btn-rejoin-confirm" onclick="confirmRejoinRoom()">Xác nhận</button>
+                <button class="btn-rejoin-cancel" onclick="closeRejoinRoomPopup()">Hủy</button>
+            </div>
+        </div>
+    </div>
+
     <audio id="buzzerSound" src="buzzer.mp3" preload="auto"></audio>
     <script>
         var SUPABASE_URL = 'https://tfdgtdderkaergijhucb.supabase.co';
@@ -1357,7 +1449,10 @@
                 window.commonRealtimeChannel.subscribe();
             }
 
-            db.channel('controller_buzz').on('postgres_changes', {
+            if (window.controllerBuzzChannel) {
+                try { window.controllerBuzzChannel.unsubscribe(); } catch (e) {}
+            }
+            window.controllerBuzzChannel = db.channel('controller_buzz_' + (currentRoomId || 'init')).on('postgres_changes', {
                 event: 'UPDATE',
                 schema: 'public',
                 table: 'wheel_game',
@@ -1611,7 +1706,18 @@
                 scores.blue.total = data.score_blue_total || 0;
                 scores.blue.round = data.score_blue_round || 0;
 
-                usedChars = data.revealed_chars ? data.revealed_chars.split(',') : [];
+                usedChars = data.revealed_chars ? data.revealed_chars.split(',').map(s => s.trim()).filter(Boolean) : [];
+                if (data.pending_positions && typeof generatePosInputs === 'function') {
+                    const pendPos = String(data.pending_positions).split(',').map(s => parseInt(s.trim(), 10)).filter(n => !isNaN(n) && n >= 1 && n <= 52);
+                    if (pendPos.length > 0) {
+                        document.getElementById('numPos').value = pendPos.length;
+                        generatePosInputs();
+                        const inputs = document.getElementById('posContainer').querySelectorAll('input');
+                        pendPos.forEach((p, idx) => {
+                            if (inputs[idx]) inputs[idx].value = p;
+                        });
+                    }
+                }
                 currentPuzzleRaw = data.puzzle_text || "";
 
                 if (data.board_layout) {
@@ -3523,6 +3629,8 @@
             const p3Link = document.getElementById('p3-link-val');
             if (p3Link) { p3Link.href = p3Url; p3Link.innerText = `[Mở Link P3]`; }
 
+            const stEl = document.querySelector('#room-info-display .status-text');
+            if (stEl) stEl.innerText = 'ĐÃ TẠO PHÒNG THÀNH CÔNG!';
             document.getElementById('room-info-display').style.display = 'block';
             document.getElementById('lockOverlay').style.display = 'none';
 
@@ -3531,6 +3639,108 @@
             setupRealtime();
 
             showPopup("Tạo phòng", "Đã tạo phòng thành công!");
+        }
+
+        function openRejoinRoomPopup() {
+            const modal = document.getElementById('rejoinRoomModal');
+            const input = document.getElementById('rejoin-room-input');
+            const err = document.getElementById('rejoin-room-error');
+            if (input) input.value = '';
+            if (err) err.innerText = '';
+            if (modal) modal.style.display = 'block';
+            if (input) setTimeout(() => input.focus(), 50);
+        }
+
+        function closeRejoinRoomPopup() {
+            const modal = document.getElementById('rejoinRoomModal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        async function confirmRejoinRoom() {
+            const input = document.getElementById('rejoin-room-input');
+            const err = document.getElementById('rejoin-room-error');
+            const confirmBtn = document.getElementById('rejoin-confirm-btn');
+            const roomId = (input ? input.value : '').trim();
+
+            if (err) err.innerText = '';
+            if (!/^\d{6}$/.test(roomId)) {
+                if (err) err.innerText = 'Vui lòng nhập đúng mã phòng gồm 6 chữ số!';
+                return;
+            }
+
+            if (confirmBtn) confirmBtn.disabled = true;
+            try {
+                let { data: roomRows, error } = await db
+                    .from('wheel_game')
+                    .select('*')
+                    .eq('room_id', roomId)
+                    .limit(1);
+
+                if ((!roomRows || roomRows.length === 0) && !isNaN(roomId)) {
+                    const numRes = await db
+                        .from('wheel_game')
+                        .select('*')
+                        .eq('room_id', Number(roomId))
+                        .limit(1);
+                    if (!numRes.error && numRes.data && numRes.data.length > 0) {
+                        roomRows = numRes.data;
+                        error = null;
+                    }
+                }
+
+                if (error) {
+                    if (err) err.innerText = 'Lỗi kết nối: ' + error.message;
+                    return;
+                }
+
+                if (!roomRows || roomRows.length === 0) {
+                    if (err) err.innerText = 'Mã phòng không tồn tại!';
+                    return;
+                }
+
+                const roomData = roomRows[0];
+                const resolvedRoomId = String(roomData.room_id);
+                const passP1 = roomData.pass_player1 || '';
+                const passP2 = roomData.pass_player2 || '';
+                const passP3 = roomData.pass_player3 || '';
+
+                document.getElementById('room-id-val').innerText = resolvedRoomId;
+                document.getElementById('p1-pass-val').innerText = passP1;
+                document.getElementById('p2-pass-val').innerText = passP2;
+                document.getElementById('p3-pass-val').innerText = passP3;
+
+                const hostUrl = `Host.html?roomid=${resolvedRoomId}`;
+                const puzzleUrl = `Puzzleboard.html?roomid=${resolvedRoomId}`;
+                const p1Url = `Player1.html?roomid=${resolvedRoomId}&auth=${passP1}`;
+                const p2Url = `Player2.html?roomid=${resolvedRoomId}&auth=${passP2}`;
+                const p3Url = `Player3.html?roomid=${resolvedRoomId}&auth=${passP3}`;
+
+                const hostLink = document.getElementById('host-link-val');
+                if (hostLink) { hostLink.href = hostUrl; hostLink.innerText = hostUrl; }
+                const puzzleLink = document.getElementById('puzzle-link-val');
+                if (puzzleLink) { puzzleLink.href = puzzleUrl; puzzleLink.innerText = puzzleUrl; }
+                const p1Link = document.getElementById('p1-link-val');
+                if (p1Link) { p1Link.href = p1Url; p1Link.innerText = '[Mở Link P1]'; }
+                const p2Link = document.getElementById('p2-link-val');
+                if (p2Link) { p2Link.href = p2Url; p2Link.innerText = '[Mở Link P2]'; }
+                const p3Link = document.getElementById('p3-link-val');
+                if (p3Link) { p3Link.href = p3Url; p3Link.innerText = '[Mở Link P3]'; }
+
+                const stEl = document.querySelector('#room-info-display .status-text');
+                if (stEl) stEl.innerText = 'ĐÃ VÀO LẠI PHÒNG THÀNH CÔNG!';
+                document.getElementById('room-info-display').style.display = 'block';
+                document.getElementById('lockOverlay').style.display = 'none';
+
+                currentRoomId = resolvedRoomId;
+                closeRejoinRoomPopup();
+                await loadCurrentState();
+                setupRealtime();
+            } catch (e) {
+                console.error('Lỗi vào lại phòng:', e);
+                if (err) err.innerText = 'Có lỗi xảy ra khi vào lại phòng!';
+            } finally {
+                if (confirmBtn) confirmBtn.disabled = false;
+            }
         }
 
         async function multiplyScore(player, factor) {
