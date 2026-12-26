@@ -24,45 +24,50 @@
 
         body {
             font-family: 'Segoe UI', sans-serif;
+            font-size: 9.6px;
             background-color: #120A21;
             color: #fff;
             margin: 0;
-            padding: 20px;
+            padding: 12px;
             display: grid;
-            grid-template-columns: 1fr 380px;
-            gap: 20px;
+            grid-template-columns: 1fr 228px;
+            gap: 12px;
             min-height: 100vh;
             min-width: max-content;
             overflow: auto;
+        }
+
+        button, input, select, textarea {
+            font-size: 8px;
         }
 
         /* --- CỘT TRÁI: TRẠNG THÁI & PUZZLEBOARD --- */
         .left-col {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 9px;
             justify-content: center;
         }
 
         .status-container {
             background: #141414;
-            padding: 15px 25px;
-            border-radius: 12px;
-            border-left: 5px solid var(--pink);
+            padding: 9px 15px;
+            border-radius: 7.2px;
+            border-left: 3px solid var(--pink);
             display: flex;
-            gap: 30px;
+            gap: 18px;
             align-items: center;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 2.4px 9px rgba(0, 0, 0, 0.5);
         }
 
         .status-item {
-            font-size: 1.1rem;
+            font-size: 0.66rem;
         }
 
         .status-item span {
             color: var(--neon);
-            font-size: 1.3rem;
-            margin-left: 5px;
+            font-size: 0.78rem;
+            margin-left: 3px;
         }
 
         #st-puz {
@@ -71,11 +76,11 @@
         }
 
         #puzzle-main-container {
-            border: 24px solid var(--border-color);
+            border: 14.4px solid var(--border-color);
             border-radius: 0px;
             transition: all 0.5s ease;
-            box-shadow: 0 0 30px rgba(128, 0, 128, 0.6);
-            padding: 12px;
+            box-shadow: 0 0 18px rgba(128, 0, 128, 0.6);
+            padding: 7.2px;
             background: #000;
             margin: auto 0;
         }
@@ -83,9 +88,9 @@
         #board {
             display: grid;
             grid-template-rows: repeat(4, 1fr);
-            gap: 6px;
+            gap: 3.6px;
             background: var(--deep-bg);
-            padding: 24px;
+            padding: 14.4px;
             transition: all 0.5s ease;
             border-radius: 0px;
         }
@@ -93,7 +98,7 @@
         .row {
             display: flex;
             justify-content: center;
-            gap: 6px;
+            gap: 3.6px;
             width: fit-content;
             margin: 0 auto;
             user-select: none;
@@ -114,9 +119,9 @@
         }
 
         .cell {
-            width: 80px;
-            height: 110px;
-            font-size: 70px;
+            width: 48px;
+            height: 66px;
+            font-size: 42px;
             box-sizing: border-box;
 
             border: none;
@@ -130,7 +135,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            perspective: 1000px;
+            perspective: 600px;
             color: transparent;
             user-select: none;
         }
@@ -138,14 +143,14 @@
         .cell.active {
             background-image: none;
             background-color: white;
-            box-shadow: inset 0 0 0 2px #000, inset 0 0 0 3px #2a032a;
+            box-shadow: inset 0 0 0 1.2px #000, inset 0 0 0 1.8px #2a032a;
             border-radius: 0px;
         }
 
         .cell.revealed {
             background-image: none;
             background-color: white;
-            box-shadow: inset 0 0 0 3px #000;
+            box-shadow: inset 0 0 0 1.8px #000;
             border-radius: 0px;
             color: #000;
             font-weight: bold;
@@ -155,7 +160,7 @@
         .cell.marked {
             background-image: none;
             background-color: blue;
-            box-shadow: inset 0 0 0 3px #000;
+            box-shadow: inset 0 0 0 1.8px #000;
             border-radius: 0px;
             color: transparent;
         }
@@ -164,7 +169,7 @@
         .wwf-mode .cell.active {
             background-image: none !important;
             background-color: #ff00cc !important;
-            box-shadow: inset 0 0 0 2px #000, inset 0 0 0 3px #2a032a !important;
+            box-shadow: inset 0 0 0 1.2px #000, inset 0 0 0 1.8px #2a032a !important;
             border-radius: 0px !important;
             color: #000000 !important;
             font-family: 'Helvetica-Bold', Helvetica, Arial, sans-serif !important;
@@ -172,17 +177,17 @@
         }
 
         .wwf-mode .cell.bonus-tile {
-            font-size: 46px !important;
-            letter-spacing: -1px;
+            font-size: 27.6px !important;
+            letter-spacing: -0.6px;
         }
 
         .wwf-mode .cell.revealed.bonus-tile,
         .wwf-mode .cell.revealed {
-            font-size: 70px !important;
+            font-size: 42px !important;
             letter-spacing: normal;
             background-image: none !important;
             background-color: #ffff00 !important;
-            box-shadow: inset 0 0 0 3px #000 !important;
+            box-shadow: inset 0 0 0 1.8px #000 !important;
             border-radius: 0px !important;
             color: #000000 !important;
             font-family: 'Helvetica-Bold', Helvetica, Arial, sans-serif !important;
@@ -192,7 +197,7 @@
         .wwf-mode .cell.marked {
             background-image: none !important;
             background-color: #00ffff !important;
-            box-shadow: inset 0 0 0 3px #000 !important;
+            box-shadow: inset 0 0 0 1.8px #000 !important;
             border-radius: 0px !important;
         }
 
@@ -202,41 +207,41 @@
             background-position: center;
             background-repeat: no-repeat;
             background-color: #ffcc00;
-            box-shadow: inset 0 0 0 2px #000;
+            box-shadow: inset 0 0 0 1.2px #000;
             color: transparent;
         }
 
         .right-col {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 9px;
             overflow-y: auto;
             background: #111;
-            padding: 15px;
-            border-radius: 12px;
-            border-top: 4px solid var(--pink);
+            padding: 9px;
+            border-radius: 7.2px;
+            border-top: 2.4px solid var(--pink);
         }
 
         .panel-title {
-            margin: 0 0 10px 0;
+            margin: 0 0 6px 0;
             color: var(--pink);
-            border-bottom: 1px solid #333;
-            padding-bottom: 5px;
+            border-bottom: 0.6px solid #333;
+            padding-bottom: 3px;
             text-transform: uppercase;
-            font-size: 1rem;
-            letter-spacing: 1px;
+            font-size: 0.6rem;
+            letter-spacing: 0.6px;
         }
 
         .host-score-section {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 6px;
         }
 
         .player-score-card {
             border-radius: 0px;
-            padding: 10px;
-            border: 2px solid #333;
+            padding: 6px;
+            border: 1.2px solid #333;
         }
 
         .player-score-card.red {
@@ -255,8 +260,8 @@
         }
 
         .player-name {
-            margin: 0 0 5px 0;
-            font-size: 0.9rem;
+            margin: 0 0 3px 0;
+            font-size: 0.54rem;
             text-transform: uppercase;
         }
 
@@ -275,21 +280,21 @@
         .score-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 8px;
+            gap: 4.8px;
         }
 
         .score-sub-box {
-            padding: 6px;
+            padding: 3.6px;
             text-align: center;
             border-radius: 0px;
-            font-size: 1.1rem;
+            font-size: 0.66rem;
         }
 
         .score-sub-box label {
             display: block;
-            font-size: 0.65rem;
+            font-size: 0.39rem;
             text-transform: uppercase;
-            margin-bottom: 2px;
+            margin-bottom: 1.2px;
         }
 
         .red .score-sub-box {
@@ -322,22 +327,22 @@
         .keyboard-status {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
-            gap: 6px;
+            gap: 3.6px;
             background: #000;
-            padding: 8px;
-            border-radius: 6px;
+            padding: 4.8px;
+            border-radius: 3.6px;
         }
 
         .key-view {
-            padding: 8px 0;
-            font-size: 1.1rem;
+            padding: 4.8px 0;
+            font-size: 0.66rem;
             background: #141414;
             color: var(--neon);
-            border: 2px solid var(--neon);
+            border: 1.2px solid var(--neon);
             text-align: center;
-            border-radius: 4px;
+            border-radius: 2.4px;
             user-select: none;
-            box-shadow: inset 0 0 4px rgba(57, 255, 20, 0.2);
+            box-shadow: inset 0 0 2.4px rgba(57, 255, 20, 0.2);
             transition: all 0.2s ease;
         }
 
@@ -349,27 +354,27 @@
 
         .pos-view-panel {
             background: #1a1a1a;
-            padding: 12px;
-            border-radius: 6px;
-            border: 1px dashed #444;
+            padding: 7.2px;
+            border-radius: 3.6px;
+            border: 0.6px dashed #444;
         }
 
         .pos-grid-display {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 8px;
+            gap: 3.6px;
+            margin-top: 4.8px;
         }
 
         .pos-grid-display input {
-            width: 40px;
-            padding: 6px;
+            width: 24px;
+            padding: 3.6px;
             text-align: center;
             background: #000;
             color: orange;
-            border: 1px solid orange;
-            border-radius: 4px;
-            font-size: 0.9rem;
+            border: 0.6px solid orange;
+            border-radius: 2.4px;
+            font-size: 0.54rem;
         }
 
         .buzzer-status-bar {
@@ -377,21 +382,21 @@
             flex-direction: row;
             justify-content: center;
             align-items: stretch;
-            gap: 16px;
-            margin: 12px 0 8px 0;
+            gap: 9.6px;
+            margin: 7.2px 0 4.8px 0;
         }
 
         .buzzer-indicator {
             flex: 1;
-            max-width: 220px;
-            min-height: 52px;
+            max-width: 132px;
+            min-height: 31.2px;
             background: #800080;
             color: #fff;
             display: flex;
             justify-content: center;
             align-items: center;
-            border-radius: 6px;
-            font-size: 1.15rem;
+            border-radius: 3.6px;
+            font-size: 0.69rem;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.05em;
@@ -421,16 +426,16 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            width: 80px;
-            height: 80px;
+            width: 48px;
+            height: 48px;
             background: #ff00cc;
             color: #000 !important;
-            font-size: 2.5rem;
+            font-size: 1.5rem;
             border-radius: 0px;
             font-weight: 900;
-            box-shadow: 0 0 15px rgba(255, 0, 204, 0.6);
-            margin-top: 15px;
-            border: 3px solid #fff;
+            box-shadow: 0 0 9px rgba(255, 0, 204, 0.6);
+            margin-top: 9px;
+            border: 1.8px solid #fff;
         }
 
         #no-roomid-msg {
@@ -441,14 +446,14 @@
             height: 100vh;
             background-color: #000000;
             color: #ff0000;
-            font-size: 2rem;
+            font-size: 1.2rem;
             font-weight: bold;
             display: flex;
             justify-content: center;
             align-items: center;
             z-index: 999999;
             text-align: center;
-            padding: 20px;
+            padding: 12px;
         }
     </style>
 </head>
@@ -462,7 +467,7 @@
             <div class="status-item" style="flex: 1;">Ô CHỮ ĐANG GIẢI: <span id="st-puz">-</span></div>
         </div>
 
-        <div class="status-container" style="display: flex; gap: 20px; justify-content: center;">
+        <div class="status-container" style="display: flex; gap: 12px; justify-content: center;">
             <div class="status-item">SỐ Ô SỬ DỤNG: <span id="st-used-cells">-</span></div>
             <div class="status-item">SỐ Ô CÓ KÝ TỰ ĐẶC BIỆT: <span id="st-special-cells">-</span></div>
         </div>
@@ -518,9 +523,9 @@
         <div>
             <h3 class="panel-title">Ô ĐANG ĐƯỢC CHỌN</h3>
             <div class="pos-view-panel">
-                <label style="font-size: 0.8rem; color: #aaa;">Số lượng ô đang chọn:</label>
+                <label style="font-size: 0.48rem; color: #aaa;">Số lượng ô đang chọn:</label>
                 <input type="text" id="hostNumPos" readonly
-                    style="width: 50px; padding: 5px; text-align: center; background:#000; color:#fff; border:1px solid #555; margin-left: 10px;">
+                    style="width: 30px; padding: 3px; text-align: center; background:#000; color:#fff; border:0.6px solid #555; margin-left: 6px;">
                 <div id="hostPosContainer" class="pos-grid-display"></div>
             </div>
         </div>
@@ -973,12 +978,12 @@
             if (boardStateCache.border_color) {
                 const container = document.getElementById('puzzle-main-container');
                 if (container) {
-                    container.style.border = `24px solid ${boardStateCache.border_color}`;
-                    container.style.boxShadow = `0 0 40px ${boardStateCache.border_color}`;
+                    container.style.border = `14.4px solid ${boardStateCache.border_color}`;
+                    container.style.boxShadow = `0 0 24px ${boardStateCache.border_color}`;
                 }
                 document.documentElement.style.setProperty('--border-color', boardStateCache.border_color);
                 const board = document.getElementById('board');
-                if (board) board.style.boxShadow = `0 0 60px ${boardStateCache.border_color}`;
+                if (board) board.style.boxShadow = `0 0 36px ${boardStateCache.border_color}`;
             }
 
             updateBuzzerUI(boardStateCache.buzzer_player);
@@ -1041,12 +1046,12 @@
                 boardStateCache.border_color = borderColor;
                 const container = document.getElementById('puzzle-main-container');
                 if (container) {
-                    container.style.border = `24px solid ${borderColor}`;
-                    container.style.boxShadow = `0 0 40px ${borderColor}`;
+                    container.style.border = `14.4px solid ${borderColor}`;
+                    container.style.boxShadow = `0 0 24px ${borderColor}`;
                 }
                 document.documentElement.style.setProperty('--border-color', borderColor);
                 const board = document.getElementById('board');
-                if (board) board.style.boxShadow = `0 0 60px ${borderColor}`;
+                if (board) board.style.boxShadow = `0 0 36px ${borderColor}`;
             }
             if (bg) {
                 applyBoardBackground(bg);

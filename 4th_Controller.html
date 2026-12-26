@@ -26,16 +26,21 @@
 
         body {
             font-family: 'Segoe UI', sans-serif;
+            font-size: 12.8px;
             background: #5a4636;
             color: #fff;
-            padding: 4px 6px;
+            padding: 3.2px 4.8px;
             margin: 0;
             display: grid;
             grid-template-columns: 1fr 1.25fr 1fr;
-            gap: 5px;
+            gap: 4px;
             align-items: start;
             box-sizing: border-box;
             width: 100%;
+        }
+
+        input, select, textarea {
+            font-size: 10.667px;
         }
 
         .col-1 {
@@ -59,10 +64,10 @@
         .col-1, .col-2, .col-3 {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 3.2px;
             min-width: 0;
             box-sizing: border-box;
-            max-height: calc(100vh - 8px);
+            max-height: calc(100vh - 6.4px);
             overflow-y: auto;
             overflow-x: hidden;
             scrollbar-width: thin;
@@ -70,28 +75,28 @@
 
         .panel {
             background: #222;
-            padding: 5px 8px;
-            border-radius: 6px;
-            border-top: 2px solid var(--pink);
+            padding: 4px 6.4px;
+            border-radius: 4.8px;
+            border-top: 1.6px solid var(--pink);
             margin-bottom: 0;
         }
 
         h3 {
             margin-top: 0;
-            margin-bottom: 3px;
+            margin-bottom: 2.4px;
             color: var(--pink);
-            border-bottom: 1px solid #444;
-            padding-bottom: 2px;
-            font-size: 0.78rem;
+            border-bottom: 0.8px solid #444;
+            padding-bottom: 1.6px;
+            font-size: 0.624rem;
             text-transform: uppercase;
         }
 
         .excel-upload-wrapper {
             background: #333;
-            border: 2px dashed var(--neon);
-            padding: 8px;
+            border: 1.6px dashed var(--neon);
+            padding: 6.4px;
             text-align: center;
-            border-radius: 6px;
+            border-radius: 4.8px;
             transition: 0.3s;
             position: relative;
         }
@@ -107,33 +112,34 @@
 
         .custom-file-upload {
             display: inline-block;
-            padding: 6px 12px;
+            padding: 4.8px 9.6px;
             cursor: pointer;
             background: var(--neon);
             color: #000;
-            border-radius: 4px;
+            border-radius: 3.2px;
             text-transform: uppercase;
             transition: 0.2s;
-            font-size: 0.75rem;
+            font-size: 0.6rem;
         }
 
         #file-name-display {
             display: block;
-            margin-top: 4px;
+            margin-top: 3.2px;
             color: #aaa;
-            font-size: 0.72rem;
+            font-size: 0.576rem;
         }
 
         .grid-buttons {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
-            gap: 4px;
+            grid-template-columns: repeat(auto-fill, minmax(62.4px, 1fr));
+            gap: 3.2px;
         }
 
         button {
-            padding: 5px 4px;
+            font-size: 10.667px;
+            padding: 4px 3.2px;
             cursor: pointer;
-            border-radius: 4px;
+            border-radius: 3.2px;
             border: none;
             transition: 0.2s;
             background: #39ff14;
@@ -161,16 +167,16 @@
             background: aqua;
             color: black;
             width: 100%;
-            margin-top: 10px;
-            border: 1px solid #00d9ff;
+            margin-top: 8px;
+            border: 0.8px solid #00d9ff;
         }
 
         .btn-reset {
             background: red;
             color: white;
             width: 100%;
-            margin-top: 10px;
-            border: 1px solid #f00;
+            margin-top: 8px;
+            border: 0.8px solid #f00;
         }
 
         .modal {
@@ -187,41 +193,41 @@
         .modal-content {
             background: #222;
             margin: 10% auto;
-            padding: 30px;
-            width: 550px;
-            border-radius: 15px;
-            border: 3px solid var(--pink);
+            padding: 24px;
+            width: 440px;
+            border-radius: 12px;
+            border: 2.4px solid var(--pink);
             text-align: center;
-            box-shadow: 0 0 30px rgba(255, 0, 204, 0.5);
+            box-shadow: 0 0 24px rgba(255, 0, 204, 0.5);
         }
 
         .category-option {
             display: block;
             width: 100%;
-            margin: 10px 0;
-            padding: 15px;
+            margin: 8px 0;
+            padding: 12px;
             background: #111;
             color: var(--neon);
-            border: 2px solid var(--neon);
-            font-size: 1.1rem;
+            border: 1.6px solid var(--neon);
+            font-size: 0.88rem;
         }
 
         .keyboard {
             display: grid;
             grid-template-columns: repeat(9, 1fr);
-            gap: 3px;
-            margin-bottom: 8px;
+            gap: 2.4px;
+            margin-bottom: 6.4px;
             background: #000;
-            padding: 5px;
-            border-radius: 5px;
+            padding: 4px;
+            border-radius: 4px;
         }
 
         .key {
-            padding: 6px 1px;
-            font-size: 0.85rem;
+            padding: 4.8px 0.8px;
+            font-size: 0.68rem;
             background: green;
             color: white;
-            border-radius: 3px;
+            border-radius: 2.4px;
         }
 
         .key.used {
@@ -229,69 +235,69 @@
             color: #555 !important;
             opacity: 0.4;
             pointer-events: none;
-            border: 1px solid #222;
+            border: 0.8px solid #222;
         }
 
         .pos-control {
             background: #333;
-            padding: 8px;
-            border-radius: 6px;
-            border: 1px solid #444;
+            padding: 6.4px;
+            border-radius: 4.8px;
+            border: 0.8px solid #444;
         }
 
         .pos-input-grid {
             display: flex;
             flex-wrap: wrap;
-            gap: 4px;
-            margin: 6px 0;
-            min-height: 16px;
+            gap: 3.2px;
+            margin: 4.8px 0;
+            min-height: 12.8px;
         }
 
         .pos-input-grid input {
-            width: 36px;
-            padding: 4px;
+            width: 28.8px;
+            padding: 3.2px;
             text-align: center;
             background: #000;
             color: var(--neon);
-            border: 1px solid var(--neon);
-            border-radius: 4px;
-            font-size: 0.8rem;
+            border: 0.8px solid var(--neon);
+            border-radius: 3.2px;
+            font-size: 0.64rem;
         }
 
         .btn-action {
             background: var(--pink);
             color: #000;
-            padding: 6px 8px;
-            font-size: 0.75rem;
+            padding: 4.8px 6.4px;
+            font-size: 0.6rem;
             flex: 1;
         }
 
         .quick-controls {
             display: flex;
-            gap: 4px;
-            margin-top: 6px;
+            gap: 3.2px;
+            margin-top: 4.8px;
         }
 
         .btn-quick {
             background: purple;
             color: white;
             flex: 1;
-            font-size: 0.68rem;
-            padding: 6px 2px;
+            font-size: 0.544rem;
+            padding: 4.8px 1.6px;
         }
 
         .st-val {
             color: var(--neon);
-            font-size: 0.95rem;
+            font-size: 0.76rem;
             display: inline;
         }
 
         .btn-close-popup {
             background: #555;
             color: white;
-            padding: 8px 20px;
-            margin-top: 15px;
-            border-radius: 5px;
+            padding: 6.4px 16px;
+            margin-top: 12px;
+            border-radius: 4px;
         }
 
         audio {
@@ -302,39 +308,39 @@
             position: relative;
             z-index: 60;
             background-color: #1a1a1a;
-            border: 1px solid #333;
-            padding: 8px 10px;
-            border-radius: 6px;
+            border: 0.8px solid #333;
+            padding: 6.4px 8px;
+            border-radius: 4.8px;
             font-family: sans-serif;
         }
 
         .room-title {
             color: #ff00cc;
-            font-size: 0.82rem;
+            font-size: 0.656rem;
             font-weight: bold;
             text-transform: uppercase;
-            margin-bottom: 6px;
+            margin-bottom: 4.8px;
         }
 
         .room-btn-row {
             display: flex;
-            gap: 6px;
+            gap: 4.8px;
             width: 100%;
-            margin-bottom: 6px;
+            margin-bottom: 4.8px;
         }
         .btn-create-room {
             background-color: #ff0000;
             color: #ffffff;
             font-weight: bold;
-            font-size: 0.82rem;
+            font-size: 0.656rem;
             flex: 1;
             width: 50%;
-            padding: 6px 4px;
+            padding: 4.8px 3.2px;
             border: none;
-            border-radius: 4px;
+            border-radius: 3.2px;
             cursor: pointer;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             margin-bottom: 0;
         }
         .btn-create-room:hover {
@@ -344,15 +350,15 @@
             background-color: #800080;
             color: #ffffff;
             font-weight: bold;
-            font-size: 0.82rem;
+            font-size: 0.656rem;
             flex: 1;
             width: 50%;
-            padding: 6px 4px;
+            padding: 4.8px 3.2px;
             border: none;
-            border-radius: 4px;
+            border-radius: 3.2px;
             cursor: pointer;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             margin-bottom: 0;
         }
         .btn-rejoin-room:hover {
@@ -360,35 +366,35 @@
         }
         .rejoin-input {
             width: 100%;
-            padding: 10px 12px;
-            border-radius: 6px;
-            border: 2px solid #ff00cc;
+            padding: 8px 9.6px;
+            border-radius: 4.8px;
+            border: 1.6px solid #ff00cc;
             background: #111;
             color: #ffff00;
-            font-size: 1.2rem;
+            font-size: 0.96rem;
             text-align: center;
-            letter-spacing: 3px;
+            letter-spacing: 2.4px;
             outline: none;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
         .rejoin-error {
             color: #ff4444;
-            font-size: 0.9rem;
-            min-height: 20px;
-            margin-bottom: 12px;
+            font-size: 0.72rem;
+            min-height: 16px;
+            margin-bottom: 9.6px;
         }
         .rejoin-actions {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             justify-content: center;
         }
         .btn-rejoin-confirm {
             background-color: #008000;
             color: #ffffff;
             border: none;
-            border-radius: 6px;
-            padding: 10px 22px;
-            font-size: 1rem;
+            border-radius: 4.8px;
+            padding: 8px 17.6px;
+            font-size: 0.8rem;
             cursor: pointer;
             text-transform: uppercase;
             flex: 1;
@@ -400,9 +406,9 @@
             background-color: #0000ff;
             color: #ffffff;
             border: none;
-            border-radius: 6px;
-            padding: 10px 22px;
-            font-size: 1rem;
+            border-radius: 4.8px;
+            padding: 8px 17.6px;
+            font-size: 0.8rem;
             cursor: pointer;
             text-transform: uppercase;
             flex: 1;
@@ -412,25 +418,25 @@
         }
 
         .room-info-box {
-            border: 1px dashed #ff00cc;
+            border: 0.8px dashed #ff00cc;
             background-color: #0b0b0b;
-            padding: 8px;
-            border-radius: 4px;
+            padding: 6.4px;
+            border-radius: 3.2px;
             display: none;
         }
 
         .status-text {
             color: #ff00cc;
             font-weight: bold;
-            font-size: 0.8rem;
+            font-size: 0.64rem;
             text-transform: uppercase;
-            margin-bottom: 4px;
+            margin-bottom: 3.2px;
         }
 
         .info-line {
-            font-size: 0.72rem;
+            font-size: 0.576rem;
             font-weight: bold;
-            margin-top: 3px;
+            margin-top: 2.4px;
             text-transform: uppercase;
         }
 
@@ -449,8 +455,8 @@
         .room-link {
             color: #00ffff;
             text-decoration: underline;
-            margin-left: 6px;
-            font-size: 0.72rem;
+            margin-left: 4.8px;
+            font-size: 0.576rem;
             word-break: break-all;
             text-transform: none !important;
             display: inline-block;
@@ -472,50 +478,50 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 20px;
+            padding: 16px;
             grid-column: 1 / -1;
             grid-row: 1 / -1;
         }
 
         #lockOverlay .lock-msg {
             color: #ff00cc;
-            font-size: 1.5rem;
+            font-size: 1.2rem;
             text-transform: uppercase;
             margin: 0;
         }
 
         #lockOverlay .lock-sub {
             color: #fff;
-            font-size: 0.9rem;
-            margin-top: 12px;
+            font-size: 0.72rem;
+            margin-top: 9.6px;
         }
 
         .cell-ctrl-panel {
             background: #1a0f30;
-            border: 1px solid var(--pink);
-            border-radius: 5px;
-            padding: 4px 6px;
+            border: 0.8px solid var(--pink);
+            border-radius: 4px;
+            padding: 3.2px 4.8px;
         }
         .cell-ctrl-grid {
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: 1.6px;
             background: #0b0714;
-            padding: 4px;
-            border-radius: 4px;
+            padding: 3.2px;
+            border-radius: 3.2px;
         }
         .cell-ctrl-row {
             display: grid;
             grid-template-columns: repeat(14, 1fr);
-            gap: 2px;
+            gap: 1.6px;
         }
         .cell-ctrl-btn {
-            height: 22px;
+            height: 17.6px;
             padding: 0;
-            font-size: 0.72rem;
+            font-size: 0.576rem;
             line-height: 1;
-            border-radius: 2px;
-            border: 1px solid #2b2b2b;
+            border-radius: 1.6px;
+            border: 0.8px solid #2b2b2b;
             background: #141414;
             color: #666;
             cursor: pointer;
@@ -629,44 +635,44 @@
 
             <!-- MỤC ĐOÁN NHANH THẦN TỐC (SHEET 2) -->
             <div id="fast-tossup-panel"
-                style="display:none; margin-top:15px; border: 2px solid #00e5ff; padding: 12px; background: #1a1a1a; border-radius: 6px;">
-                <p style="color:#00e5ff; margin:0 0 10px 0; font-size:0.85rem; text-transform: uppercase;">⚡ ĐOÁN NHANH THẦN TỐC (SHEET 2):</p>
+                style="display:none; margin-top:12px; border: 1.6px solid #00e5ff; padding: 9.6px; background: #1a1a1a; border-radius: 4.8px;">
+                <p style="color:#00e5ff; margin:0 0 8px 0; font-size:0.68rem; text-transform: uppercase;">⚡ ĐOÁN NHANH THẦN TỐC (SHEET 2):</p>
                 
-                <div style="margin-bottom: 10px; font-size: 0.85rem; color: #fff; background: #000; padding: 8px; border-radius: 4px; border: 1px solid #333;">
+                <div style="margin-bottom: 8px; font-size: 0.68rem; color: #fff; background: #000; padding: 6.4px; border-radius: 3.2px; border: 0.8px solid #333;">
                     <span>Ô chữ hiện tại: </span><span id="fast-progress-text" style="color: #39ff14; font-weight: bold;">Chưa bắt đầu</span>
                 </div>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
-                    <button style="background: #ffff00; color: #000; padding: 10px; font-size: 0.85rem; font-weight: bold !important; border: none; border-radius: 4px; cursor: pointer;"
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6.4px; margin-bottom: 6.4px;">
+                    <button style="background: #ffff00; color: #000; padding: 8px; font-size: 0.68rem; font-weight: bold !important; border: none; border-radius: 3.2px; cursor: pointer;"
                         onclick="fastShowFirstPuzzle()">
                         HIỆN Ô CHỮ ĐẦU TIÊN
                     </button>
-                    <button style="background: #ff0000; color: #fff; padding: 10px; font-size: 0.85rem; font-weight: bold !important; border: none; border-radius: 4px; cursor: pointer;"
+                    <button style="background: #ff0000; color: #fff; padding: 8px; font-size: 0.68rem; font-weight: bold !important; border: none; border-radius: 3.2px; cursor: pointer;"
                         onclick="fastSetTimer30()">
                         ĐẶT THỜI GIAN
                     </button>
                 </div>
 
-                <div style="margin-bottom: 8px;">
-                    <button style="background: #00e5ff; color: #000; width: 100%; padding: 12px; font-size: 0.95rem; font-weight: bold !important; border: none; border-radius: 4px; cursor: pointer;"
+                <div style="margin-bottom: 6.4px;">
+                    <button style="background: #00e5ff; color: #000; width: 100%; padding: 9.6px; font-size: 0.76rem; font-weight: bold !important; border: none; border-radius: 3.2px; cursor: pointer;"
                         onclick="fastStartTimerAndFlip()">
                         ▶ TÍNH GIỜ
                     </button>
                 </div>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-                    <button style="background: #39ff14; color: #000; padding: 12px; font-size: 1rem; font-weight: bold !important; border: none; border-radius: 4px; cursor: pointer;"
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6.4px;">
+                    <button style="background: #39ff14; color: #000; padding: 9.6px; font-size: 0.8rem; font-weight: bold !important; border: none; border-radius: 3.2px; cursor: pointer;"
                         onclick="fastHandleAnswer(true)">
                         ĐÚNG
                     </button>
-                    <button style="background: rgb(128,0,128); color: #fff; padding: 12px; font-size: 1rem; font-weight: bold !important; border: none; border-radius: 4px; cursor: pointer;"
+                    <button style="background: rgb(128,0,128); color: #fff; padding: 9.6px; font-size: 0.8rem; font-weight: bold !important; border: none; border-radius: 3.2px; cursor: pointer;"
                         onclick="fastHandleAnswer(false)">
                         SAI
                     </button>
                 </div>
             </div>
 
-            <p style="color:var(--pink); margin: 15px 0 5px 0; font-size: 0.8rem;">CÂU HỎI PHỤ VÒNG ĐẶC BIỆT:</p>
+            <p style="color:var(--pink); margin: 12px 0 4px 0; font-size: 0.64rem;">CÂU HỎI PHỤ VÒNG ĐẶC BIỆT:</p>
             <div class="grid-buttons">
                 <button style="background: #ff00cc; color: black;" onclick="handleRound('ĐB5.1', true)">ĐB 5.1</button>
                 <button style="background: #ff00cc; color: black;" onclick="handleRound('ĐB5.2', false)">ĐB 5.2</button>
@@ -675,7 +681,7 @@
                 <button style="background: #ff00cc; color: black;" onclick="handleRound('ĐB5.5', false)">ĐB 5.5</button>
             </div>
 
-            <p style="color:var(--pink); margin: 15px 0 5px 0; font-size: 0.8rem;">ĐIỀU KHIỂN CHUÔNG TÍN HIỆU:</p>
+            <p style="color:var(--pink); margin: 12px 0 4px 0; font-size: 0.64rem;">ĐIỀU KHIỂN CHUÔNG TÍN HIỆU:</p>
             <div class="grid-buttons">
                 <button style="background: aqua; color: black;" onclick="openBuzzer()">Mở chuông</button>
                 <button style="background: aqua; color: black;" onclick="lockBuzzer()">Khóa chuông</button>
@@ -685,138 +691,138 @@
 
             <!-- MỤC CÂU HỎI PHỤ VÒNG ĐẶC BIỆT (ĐB 5.1 - ĐB 5.5) -->
             <div id="db5-special-panel"
-                style="display:none; margin-top:15px; border: 2px solid #ff00cc; padding: 12px; background: #1a1a1a; border-radius: 6px;">
-                <p style="color:var(--pink); margin:0 0 10px 0; font-size:0.85rem; text-transform: uppercase;">CÂU HỎI PHỤ VÒNG ĐẶC BIỆT (ĐB 5.1 - 5.5):</p>
+                style="display:none; margin-top:12px; border: 1.6px solid #ff00cc; padding: 9.6px; background: #1a1a1a; border-radius: 4.8px;">
+                <p style="color:var(--pink); margin:0 0 8px 0; font-size:0.68rem; text-transform: uppercase;">CÂU HỎI PHỤ VÒNG ĐẶC BIỆT (ĐB 5.1 - 5.5):</p>
                 
                 <!-- Chọn Player được mở chuông -->
-                <div style="margin-bottom: 12px;">
-                    <label style="color:var(--neon); font-size:0.8rem; display:block; margin-bottom:5px;">CHỌN PLAYER ĐƯỢC MỞ CHUÔNG:</label>
-                    <div style="display: flex; gap: 8px; align-items: center;">
-                        <select id="db5-player-select" style="flex: 1; padding: 8px; background: #000; color: #fff; border: 1px solid #555; border-radius: 4px; font-weight: bold;">
+                <div style="margin-bottom: 9.6px;">
+                    <label style="color:var(--neon); font-size:0.64rem; display:block; margin-bottom:4px;">CHỌN PLAYER ĐƯỢC MỞ CHUÔNG:</label>
+                    <div style="display: flex; gap: 6.4px; align-items: center;">
+                        <select id="db5-player-select" style="flex: 1; padding: 6.4px; background: #000; color: #fff; border: 0.8px solid #555; border-radius: 3.2px; font-weight: bold;">
                             <option value="1">Player 1 (Đỏ)</option>
                             <option value="2">Player 2 (Vàng)</option>
                             <option value="3">Player 3 (Xanh)</option>
                         </select>
                         <button id="btn-confirm-db5-player" onclick="confirmDb5Player()"
-                            style="background: rgb(0, 128, 0); color: #ffffff; padding: 8px 15px; font-size: 0.85rem; border-radius: 4px; font-weight: bold !important; cursor: pointer; border: none;">
+                            style="background: rgb(0, 128, 0); color: #ffffff; padding: 6.4px 12px; font-size: 0.68rem; border-radius: 3.2px; font-weight: bold !important; cursor: pointer; border: none;">
                             XÁC NHẬN
                         </button>
                     </div>
-                    <div id="db5-selected-player-status" style="margin-top: 5px; font-size: 0.75rem; color: #ffff00;">Đang chọn: Player 1 (Đỏ)</div>
+                    <div id="db5-selected-player-status" style="margin-top: 4px; font-size: 0.6rem; color: #ffff00;">Đang chọn: Player 1 (Đỏ)</div>
                 </div>
 
                 <!-- 4 nút chức năng + Nút Reset bảng trống -->
-                <div style="display: flex; flex-direction: column; gap: 8px;">
+                <div style="display: flex; flex-direction: column; gap: 6.4px;">
                     <!-- Đặt thời gian (Màu ff0000, chữ trắng) -->
                     <button onclick="db5SetTimer45()"
-                        style="background: #ff0000; color: #ffffff; width: 100%; padding: 10px; font-size: 0.85rem; border-radius: 4px; font-weight: bold !important; border: none; cursor: pointer;">
+                        style="background: #ff0000; color: #ffffff; width: 100%; padding: 8px; font-size: 0.68rem; border-radius: 3.2px; font-weight: bold !important; border: none; cursor: pointer;">
                         ĐẶT THỜI GIAN
                     </button>
 
                     <!-- Mở chữ NGHIA và ngẫu nhiên (Màu ffff00, chữ đen) -->
                     <button onclick="db5RevealNghiaAndRandom()"
-                        style="background: #ffff00; color: #000000; width: 100%; padding: 10px; font-size: 0.85rem; border-radius: 4px; font-weight: bold !important; border: none; cursor: pointer;">
+                        style="background: #ffff00; color: #000000; width: 100%; padding: 8px; font-size: 0.68rem; border-radius: 3.2px; font-weight: bold !important; border: none; cursor: pointer;">
                         MỞ CHỮ NGHIA VÀ NGẪU NHIÊN
                     </button>
 
                     <!-- Dừng hiện chữ (Màu 0000ff, chữ trắng) -->
                     <button onclick="db5Stop()"
-                        style="background: #0000ff; color: #ffffff; width: 100%; padding: 10px; font-size: 0.85rem; border-radius: 4px; font-weight: bold !important; border: none; cursor: pointer;">
+                        style="background: #0000ff; color: #ffffff; width: 100%; padding: 8px; font-size: 0.68rem; border-radius: 3.2px; font-weight: bold !important; border: none; cursor: pointer;">
                         DỪNG HIỆN CHỮ
                     </button>
 
                     <!-- Tiếp tục hiện chữ (Màu 800080, chữ trắng) -->
                     <button onclick="db5Resume()"
-                        style="background: #800080; color: #ffffff; width: 100%; padding: 10px; font-size: 0.85rem; border-radius: 4px; font-weight: bold !important; border: none; cursor: pointer;">
+                        style="background: #800080; color: #ffffff; width: 100%; padding: 8px; font-size: 0.68rem; border-radius: 3.2px; font-weight: bold !important; border: none; cursor: pointer;">
                         TIẾP TỤC HIỆN CHỮ
                     </button>
 
                     <!-- Reset bảng trống (Màu ff00cc, chữ đen) -->
                     <button onclick="db5ResetBoard()"
-                        style="background: #ff00cc; color: #000000; width: 100%; padding: 10px; font-size: 0.85rem; border-radius: 4px; margin-top: 4px; font-weight: bold !important; border: none; cursor: pointer;">
+                        style="background: #ff00cc; color: #000000; width: 100%; padding: 8px; font-size: 0.68rem; border-radius: 3.2px; margin-top: 3.2px; font-weight: bold !important; border: none; cursor: pointer;">
                         RESET BẢNG TRỐNG
                     </button>
                 </div>
             </div>
 
             <button id="btn-ngiah" onclick="revealNghia()"
-                style="display:none; width:100%; margin-top:10px; background: purple; color: white;">
+                style="display:none; width:100%; margin-top:8px; background: purple; color: white;">
                 MỞ CÁC CHỮ: N, G, H, I, A
             </button>
 
             <div id="special-guess-panel"
-                style="display:none; margin-top:15px; border: 1px dashed var(--pink); padding: 10px; background: #1a1a1a;">
-                <p style="color:var(--neon); margin:0 0 10px 0; font-size:0.8rem;">CHỮ CÁI ĐOÁN THÊM (TỐI ĐA 10):</p>
-                <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom:10px;">
+                style="display:none; margin-top:12px; border: 0.8px dashed var(--pink); padding: 8px; background: #1a1a1a;">
+                <p style="color:var(--neon); margin:0 0 8px 0; font-size:0.64rem;">CHỮ CÁI ĐOÁN THÊM (TỐI ĐA 10):</p>
+                <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom:8px;">
                     <input type="text" class="guess-input" maxlength="1" oninput="this.value = this.value.toUpperCase()"
-                        style="width:100%; text-align:center; background:#000; color:var(--neon); border:1px solid #555; padding: 5px 0; text-transform: uppercase;">
+                        style="width:100%; text-align:center; background:#000; color:var(--neon); border:0.8px solid #555; padding: 4px 0; text-transform: uppercase;">
                     <input type="text" class="guess-input" maxlength="1" oninput="this.value = this.value.toUpperCase()"
-                        style="width:100%; text-align:center; background:#000; color:var(--neon); border:1px solid #555; padding: 5px 0; text-transform: uppercase;">
+                        style="width:100%; text-align:center; background:#000; color:var(--neon); border:0.8px solid #555; padding: 4px 0; text-transform: uppercase;">
                     <input type="text" class="guess-input" maxlength="1" oninput="this.value = this.value.toUpperCase()"
-                        style="width:100%; text-align:center; background:#000; color:var(--neon); border:1px solid #555; padding: 5px 0; text-transform: uppercase;">
+                        style="width:100%; text-align:center; background:#000; color:var(--neon); border:0.8px solid #555; padding: 4px 0; text-transform: uppercase;">
                     <input type="text" class="guess-input" maxlength="1" oninput="this.value = this.value.toUpperCase()"
-                        style="width:100%; text-align:center; background:#000; color:var(--neon); border:1px solid #555; padding: 5px 0; text-transform: uppercase;">
+                        style="width:100%; text-align:center; background:#000; color:var(--neon); border:0.8px solid #555; padding: 4px 0; text-transform: uppercase;">
                     <input type="text" class="guess-input" maxlength="1" oninput="this.value = this.value.toUpperCase()"
-                        style="width:100%; text-align:center; background:#000; color:var(--neon); border:1px solid #555; padding: 5px 0; text-transform: uppercase;">
+                        style="width:100%; text-align:center; background:#000; color:var(--neon); border:0.8px solid #555; padding: 4px 0; text-transform: uppercase;">
                     <input type="text" class="guess-input" maxlength="1" oninput="this.value = this.value.toUpperCase()"
-                        style="width:100%; text-align:center; background:#000; color:var(--neon); border:1px solid #555; padding: 5px 0; text-transform: uppercase;">
+                        style="width:100%; text-align:center; background:#000; color:var(--neon); border:0.8px solid #555; padding: 4px 0; text-transform: uppercase;">
                     <input type="text" class="guess-input" maxlength="1" oninput="this.value = this.value.toUpperCase()"
-                        style="width:100%; text-align:center; background:#000; color:var(--neon); border:1px solid #555; padding: 5px 0; text-transform: uppercase;">
+                        style="width:100%; text-align:center; background:#000; color:var(--neon); border:0.8px solid #555; padding: 4px 0; text-transform: uppercase;">
                     <input type="text" class="guess-input" maxlength="1" oninput="this.value = this.value.toUpperCase()"
-                        style="width:100%; text-align:center; background:#000; color:var(--neon); border:1px solid #555; padding: 5px 0; text-transform: uppercase;">
+                        style="width:100%; text-align:center; background:#000; color:var(--neon); border:0.8px solid #555; padding: 4px 0; text-transform: uppercase;">
                     <input type="text" class="guess-input" maxlength="1" oninput="this.value = this.value.toUpperCase()"
-                        style="width:100%; text-align:center; background:#000; color:var(--neon); border:1px solid #555; padding: 5px 0; text-transform: uppercase;">
+                        style="width:100%; text-align:center; background:#000; color:var(--neon); border:0.8px solid #555; padding: 4px 0; text-transform: uppercase;">
                     <input type="text" class="guess-input" maxlength="1" oninput="this.value = this.value.toUpperCase()"
-                        style="width:100%; text-align:center; background:#000; color:var(--neon); border:1px solid #555; padding: 5px 0; text-transform: uppercase;">
+                        style="width:100%; text-align:center; background:#000; color:var(--neon); border:0.8px solid #555; padding: 4px 0; text-transform: uppercase;">
                 </div>
                 <button onclick="processSpecialGuesses()"
-                    style="width:100%; background: var(--neon); color: black; padding: 8px; font-size: 0.8rem;">
+                    style="width:100%; background: var(--neon); color: black; padding: 6.4px; font-size: 0.64rem;">
                     XÁC NHẬN
                 </button>
             </div>
 
-            <div id="quick-panel" style="display:none; margin-top:15px; border: 1px dashed #666; padding: 10px;">
-                <p style="color:var(--neon); margin:0 0 10px 0; font-size:0.8rem;">ĐIỀU KHIỂN ĐOÁN NHANH:</p>
+            <div id="quick-panel" style="display:none; margin-top:12px; border: 0.8px dashed #666; padding: 8px;">
+                <p style="color:var(--neon); margin:0 0 8px 0; font-size:0.64rem;">ĐIỀU KHIỂN ĐOÁN NHANH:</p>
                 <div class="quick-controls">
                     <button class="btn-quick" onclick="quickStart()">Bắt đầu hiện chữ</button>
                     <button class="btn-quick" onclick="quickStop()">Dừng hiện chữ</button>
                     <button class="btn-quick" onclick="quickResume()">Tiếp tục hiện chữ</button>
                 </div>
-                <div class="quick-controls" style="margin-top: 5px;">
-                    <button style="background: red; color: white; flex: 1; font-size: 0.75rem; padding: 8px 2px;"
+                <div class="quick-controls" style="margin-top: 4px;">
+                    <button style="background: red; color: white; flex: 1; font-size: 0.6rem; padding: 6.4px 1.6px;"
                         onclick="resetCountdown()">Reset Đồng Hồ (45s)</button>
                 </div>
             </div>
 
             <div id="special-round-timer-panel"
-                style="display:none; margin-top:15px; border: 1px dashed #666; padding: 10px;">
-                <p style="color:var(--neon); margin:0 0 10px 0; font-size:0.8rem;">ĐIỀU KHIỂN ĐỒNG HỒ VÒNG PHỤ & ĐB:</p>
+                style="display:none; margin-top:12px; border: 0.8px dashed #666; padding: 8px;">
+                <p style="color:var(--neon); margin:0 0 8px 0; font-size:0.64rem;">ĐIỀU KHIỂN ĐỒNG HỒ VÒNG PHỤ & ĐB:</p>
                 <div class="quick-controls">
-                    <button style="background: blue; color: white; flex: 1; font-size: 0.75rem; padding: 8px 2px;"
+                    <button style="background: blue; color: white; flex: 1; font-size: 0.6rem; padding: 6.4px 1.6px;"
                         onclick="setTimer(30)">30 Giây</button>
-                    <button style="background: yellow; color: black; flex: 1; font-size: 0.75rem; padding: 8px 2px;"
+                    <button style="background: yellow; color: black; flex: 1; font-size: 0.6rem; padding: 6.4px 1.6px;"
                         onclick="setTimer(10)">10 Giây</button>
-                    <button style="background: red; color: white; flex: 1; font-size: 0.75rem; padding: 8px 2px;"
+                    <button style="background: red; color: white; flex: 1; font-size: 0.6rem; padding: 6.4px 1.6px;"
                         onclick="resetCountdown()">Reset Đồng Hồ</button>
                 </div>
             </div>
 
-            <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;">
+            <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 6.4px;">
                 <div>
-                    <label style="color:var(--neon); font-size:0.75rem; display:block; margin-bottom:3px;">OPTION CHỌN
+                    <label style="color:var(--neon); font-size:0.6rem; display:block; margin-bottom:2.4px;">OPTION CHỌN
                         NHẠC 30S:</label>
                     <select id="select-sound-30s"
-                        style="width:100%; padding:6px; background:#000; color:#fff; border:1px solid #555;">
+                        style="width:100%; padding:4.8px; background:#000; color:#fff; border:0.8px solid #555;">
                         <option value="30s_vđb_2005.wav">Nhạc 30s VN 1</option>
                         <option value="30s.mp3">Nhạc 30s VN 2</option>
                         <option value="30s FF.mp3">Nhạc 30s FF</option>
                     </select>
                 </div>
                 <div>
-                    <label style="color:var(--neon); font-size:0.75rem; display:block; margin-bottom:3px;">OPTION CHỌN
+                    <label style="color:var(--neon); font-size:0.6rem; display:block; margin-bottom:2.4px;">OPTION CHỌN
                         NHẠC 10S:</label>
                     <select id="select-sound-10s"
-                        style="width:100%; padding:6px; background:#000; color:#fff; border:1px solid #555;">
+                        style="width:100%; padding:4.8px; background:#000; color:#fff; border:0.8px solid #555;">
                         <option value="think.mp3">Nhạc 10s VN 1</option>
                         <option value="10s_2.mp3">Nhạc 10s VN 2</option>
                         <option value="10s.mp3">Nhạc 10s US</option>
@@ -825,16 +831,16 @@
                 </div>
             </div>
 
-            <div style="display: flex; gap: 8px; margin-top: 10px;">
-                <button class="btn-reveal-all" style="margin-top: 0; flex: 1; background: #39ff14; color: black; border: 1px solid #39ff14;" onclick="revealAll(true)">HIỆN TOÀN BỘ (ĐÚNG)</button>
-                <button class="btn-reveal-all" style="margin-top: 0; flex: 1; background: aqua; color: black; border: 1px solid #00d9ff;" onclick="revealAll(false)">HIỆN TOÀN BỘ (SAI)</button>
+            <div style="display: flex; gap: 6.4px; margin-top: 8px;">
+                <button class="btn-reveal-all" style="margin-top: 0; flex: 1; background: #39ff14; color: black; border: 0.8px solid #39ff14;" onclick="revealAll(true)">HIỆN TOÀN BỘ (ĐÚNG)</button>
+                <button class="btn-reveal-all" style="margin-top: 0; flex: 1; background: aqua; color: black; border: 0.8px solid #00d9ff;" onclick="revealAll(false)">HIỆN TOÀN BỘ (SAI)</button>
             </div>
             <button onclick="revealDecodingCells()"
-                style="background-color: #ffff00; color: #000000; font-weight: bold !important; width: 100%; margin-top: 10px; border: 2px solid #000;">HIỆN
+                style="background-color: #ffff00; color: #000000; font-weight: bold !important; width: 100%; margin-top: 8px; border: 1.6px solid #000;">HIỆN
                 Ô GIẢI MÃ</button>
             <button class="btn-reset" onclick="resetBoard()">RESET BẢNG TRỐNG</button>
             <button onclick="stopAllSounds()"
-                style="background: blue; color: white; font-weight: bold !important; width: 100%; margin-top: 10px; border: 1px solid #0055ff;">
+                style="background: blue; color: white; font-weight: bold !important; width: 100%; margin-top: 8px; border: 0.8px solid #0055ff;">
                 DỪNG ÂM THANH
             </button>
         </div>
@@ -846,30 +852,30 @@
             <div id="keyboard" class="keyboard"></div>
 
             <div class="pos-control">
-                <p style="margin-top:0; margin-bottom: 4px; font-size:0.78rem; color:var(--pink);">MỞ Ô THEO VỊ TRÍ:</p>
+                <p style="margin-top:0; margin-bottom: 3.2px; font-size:0.624rem; color:var(--pink);">MỞ Ô THEO VỊ TRÍ:</p>
                 <input type="number" id="numPos" placeholder="Nhập số ô cần mở..."
-                    style="width: 100%; padding: 5px; background:#000; color:#fff; border:1px solid #555; box-sizing: border-box; font-size: 0.75rem;"
+                    style="width: 100%; padding: 4px; background:#000; color:#fff; border:0.8px solid #555; box-sizing: border-box; font-size: 0.6rem;"
                     oninput="generatePosInputs()">
 
                 <div id="posContainer" class="pos-input-grid"></div>
 
-                <div style="display: flex; gap: 6px;">
+                <div style="display: flex; gap: 4.8px;">
                     <button id="btnPos1" class="btn-action" onclick="processSequence(1)">Mở lần 1: Đánh dấu</button>
                     <button id="btnPos2" class="btn-action" onclick="processSequence(2)">Mở lần 2: Mở chữ</button>
                 </div>
 
                 <!-- BỔ SUNG MỤC KHÔI PHỤC CHỮ CÁI -->
-                <div style="margin-top: 8px; border-top: 1px dashed #555; padding-top: 6px;">
-                    <p style="margin: 0 0 5px 0; font-size: 0.75rem; color: var(--pink);">KHÔI PHỤC CHỮ CÁI:</p>
-                    <div id="restoreContainer" style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-height: 22px;"></div>
+                <div style="margin-top: 6.4px; border-top: 0.8px dashed #555; padding-top: 4.8px;">
+                    <p style="margin: 0 0 4px 0; font-size: 0.6rem; color: var(--pink);">KHÔI PHỤC CHỮ CÁI:</p>
+                    <div id="restoreContainer" style="display: flex; flex-wrap: wrap; gap: 3.2px; align-items: center; min-height: 17.6px;"></div>
                 </div>
 
-                <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 5px;">
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px;">
+                <div style="margin-top: 6.4px; display: flex; flex-direction: column; gap: 4px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3.2px;">
                         <div>
-                            <label style="color:var(--neon); font-size:0.7rem; display:block; margin-bottom:2px;">LIST NHẠC MỞ Ô LẦN 1:</label>
+                            <label style="color:var(--neon); font-size:0.56rem; display:block; margin-bottom:1.6px;">LIST NHẠC MỞ Ô LẦN 1:</label>
                             <select id="select-sound-step1"
-                                style="width:100%; padding:4px; background:#000; color:#fff; border:1px solid #555; font-size: 0.75rem;">
+                                style="width:100%; padding:3.2px; background:#000; color:#fff; border:0.8px solid #555; font-size: 0.6rem;">
                                 <option value="Mo_o_US.mp3">Mở ô US</option>
                                 <option value="Mo_o_Lan_1_VN_1.mp3">Mở ô lần 1 VN 1</option>
                                 <option value="Mo_o_Lan_1_VN_2.mp3">Mở ô lần 1 VN 2</option>
@@ -877,23 +883,23 @@
                             </select>
                         </div>
                         <div>
-                            <label style="color:var(--neon); font-size:0.7rem; display:block; margin-bottom:2px;">LIST NHẠC MỞ Ô LẦN 2:</label>
+                            <label style="color:var(--neon); font-size:0.56rem; display:block; margin-bottom:1.6px;">LIST NHẠC MỞ Ô LẦN 2:</label>
                             <select id="select-sound-step2"
-                                style="width:100%; padding:4px; background:#000; color:#fff; border:1px solid #555; font-size: 0.75rem;">
+                                style="width:100%; padding:3.2px; background:#000; color:#fff; border:0.8px solid #555; font-size: 0.6rem;">
                                 <option value="Mo_o_Lan_2_VN_1.mp3">Mở ô lần 2 VN 1</option>
                                 <option value="Mo_o_Lan_2_VN_2.mp3">Mở ô lần 2 VN 2</option>
                                 <option value="none">Không có</option>
                             </select>
                         </div>
                     </div>
-                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 2px;">
-                        <button style="background: green; color: white; font-size: 0.7rem; padding: 5px 2px;"
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.2px; margin-top: 1.6px;">
+                        <button style="background: green; color: white; font-size: 0.56rem; padding: 4px 1.6px;"
                             onclick="triggerSound('mo o chu 2001 2.mp3')">VN 2001</button>
-                        <button style="background: red; color: white; font-size: 0.7rem; padding: 5px 2px;"
+                        <button style="background: red; color: white; font-size: 0.56rem; padding: 4px 1.6px;"
                             onclick="triggerSound('Sai_US.mp3')">Sai US</button>
-                        <button style="background: red; color: white; font-size: 0.7rem; padding: 5px 2px;"
+                        <button style="background: red; color: white; font-size: 0.56rem; padding: 4px 1.6px;"
                             onclick="triggerSound('Sai_VN_1.mp3')">Sai VN 1</button>
-                        <button style="background: red; color: white; font-size: 0.7rem; padding: 5px 2px;"
+                        <button style="background: red; color: white; font-size: 0.56rem; padding: 4px 1.6px;"
                             onclick="triggerSound('Sai_VN_2.mp3')">Sai VN 2</button>
                     </div>
                 </div>
@@ -901,35 +907,35 @@
         </div>
 
         <!-- BẢNG 52 Ô NHẬP TEXT TÙY CHỌN -->
-        <div id="custom-board-panel" style="margin-top: 0; border: 2px solid #ff00cc; padding: 6px 8px; border-radius: 6px; background: #1a0f30;">
-            <div style="color: #39ff14; font-size: 0.75rem; margin-bottom: 5px; text-transform: uppercase; text-align: center; letter-spacing: 0.5px;">
+        <div id="custom-board-panel" style="margin-top: 0; border: 1.6px solid #ff00cc; padding: 4.8px 6.4px; border-radius: 4.8px; background: #1a0f30;">
+            <div style="color: #39ff14; font-size: 0.6rem; margin-bottom: 4px; text-transform: uppercase; text-align: center; letter-spacing: 0.4px;">
                 BẢNG 52 Ô NHẬP TEXT TÙY CHỌN (12 - 14 - 14 - 12)
             </div>
-            <div id="custom-board-grid" style="display: flex; flex-direction: column; gap: 3px; align-items: center; background: #0b0714; padding: 5px; border-radius: 4px; overflow-x: auto;">
+            <div id="custom-board-grid" style="display: flex; flex-direction: column; gap: 2.4px; align-items: center; background: #0b0714; padding: 4px; border-radius: 3.2px; overflow-x: auto;">
             </div>
             <!-- 4 NÚT BẤM -->
-            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 6px;">
-                <button type="button" onclick="customBoardSetText()" style="background: #39ff14; color: #000000; padding: 5px 2px; font-size: 0.75rem; border-radius: 4px; border: none; cursor: pointer; font-weight: bold !important;">
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.2px; margin-top: 4.8px;">
+                <button type="button" onclick="customBoardSetText()" style="background: #39ff14; color: #000000; padding: 4px 1.6px; font-size: 0.6rem; border-radius: 3.2px; border: none; cursor: pointer; font-weight: bold !important;">
                     Set
                 </button>
-                <button type="button" onclick="customBoardRevealText()" style="background: #800080; color: #ffffff; padding: 5px 2px; font-size: 0.75rem; border-radius: 4px; border: none; cursor: pointer; font-weight: bold !important;">
+                <button type="button" onclick="customBoardRevealText()" style="background: #800080; color: #ffffff; padding: 4px 1.6px; font-size: 0.6rem; border-radius: 3.2px; border: none; cursor: pointer; font-weight: bold !important;">
                     Hiện text
                 </button>
-                <button type="button" onclick="customBoardResetBoard()" style="background: #ff0000; color: #ffffff; padding: 5px 2px; font-size: 0.75rem; border-radius: 4px; border: none; cursor: pointer; font-weight: bold !important;">
+                <button type="button" onclick="customBoardResetBoard()" style="background: #ff0000; color: #ffffff; padding: 4px 1.6px; font-size: 0.6rem; border-radius: 3.2px; border: none; cursor: pointer; font-weight: bold !important;">
                     Reset
                 </button>
-                <button type="button" onclick="customBoardClearInputs()" style="background: #ffff00; color: #000000; padding: 5px 2px; font-size: 0.75rem; border-radius: 4px; border: none; cursor: pointer; font-weight: bold !important;">
+                <button type="button" onclick="customBoardClearInputs()" style="background: #ffff00; color: #000000; padding: 4px 1.6px; font-size: 0.6rem; border-radius: 3.2px; border: none; cursor: pointer; font-weight: bold !important;">
                     Xóa text
                 </button>
             </div>
         </div>
 
-        <div style="background: #222; padding: 6px 8px; border-radius: 6px; border-top: 2px solid var(--pink);">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 4px;">
+        <div style="background: #222; padding: 4.8px 6.4px; border-radius: 4.8px; border-top: 1.6px solid var(--pink);">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4.8px; margin-bottom: 3.2px;">
                 <div>
-                    <label style="color:var(--pink); font-size:0.72rem; display:block; margin-bottom:2px;">LIST NHẠC MỞ CHỮ:</label>
+                    <label style="color:var(--pink); font-size:0.576rem; display:block; margin-bottom:1.6px;">LIST NHẠC MỞ CHỮ:</label>
                     <select id="select-sound-open-word"
-                        style="width:100%; padding:5px; background:#000; color:var(--neon); border:1px solid var(--pink); font-size: 0.75rem;">
+                        style="width:100%; padding:4px; background:#000; color:var(--neon); border:0.8px solid var(--pink); font-size: 0.6rem;">
                         <option value="Nhac_Mo_chu_US.mp3">Nhạc Mở chữ US</option>
                         <option value="Nhac_mo_chu_VN_1.mp3">Nhạc Mở chữ VN 1</option>
                         <option value="Nhac_mo_chu_VN_2.mp3">Nhạc Mở chữ VN 2</option>
@@ -938,9 +944,9 @@
                     </select>
                 </div>
                 <div>
-                    <label style="color:var(--pink); font-size:0.72rem; display:block; margin-bottom:2px;">LIST NHẠC GIẢI Ô CHỮ:</label>
+                    <label style="color:var(--pink); font-size:0.576rem; display:block; margin-bottom:1.6px;">LIST NHẠC GIẢI Ô CHỮ:</label>
                     <select id="select-sound-solve-puzzle"
-                        style="width:100%; padding:5px; background:#000; color:var(--neon); border:1px solid var(--pink); font-size: 0.75rem;">
+                        style="width:100%; padding:4px; background:#000; color:var(--neon); border:0.8px solid var(--pink); font-size: 0.6rem;">
                         <option value="toss_up_solve.mp3">Đoán nhanh US</option>
                         <option value="solve.mp3">Ô chữ US</option>
                         <option value="solved 2001.mp3">Ô chữ VN 1</option>
@@ -950,14 +956,14 @@
                     </select>
                 </div>
             </div>
-            <button style="background: green; color: white; font-size: 0.75rem; padding: 6px 2px; width: 100%;"
+            <button style="background: green; color: white; font-size: 0.6rem; padding: 4.8px 1.6px; width: 100%;"
                 onclick="triggerSound('tossup.mp3')">ĐOÁN NHANH</button>
         </div>
     </div>
 
     <div class="col-3">
-        <div class="panel" style="margin-bottom: 0; padding: 4px 6px;">
-            <div style="display: flex; justify-content: space-between; font-size: 0.7rem;">
+        <div class="panel" style="margin-bottom: 0; padding: 3.2px 4.8px;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.56rem;">
                 <div>Vòng: <span id="st-round" class="st-val">-</span></div>
                 <div>Chủ đề: <span id="st-cat" class="st-val">-</span></div>
                 <div>Ô chữ: <span id="st-puz" class="st-val">-</span></div>
@@ -965,177 +971,177 @@
             </div>
         </div>
 
-        <div class="bg-control-section" style="border: 1px solid #444; padding: 3px 6px; border-radius: 4px; background: #1a1a1a;">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 4px;">
-                <span style="color: #ff00cc; font-size: 0.68rem; text-transform: uppercase; white-space: nowrap;">NỀN Ô CHỮ:</span>
-                <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; flex: 1;">
+        <div class="bg-control-section" style="border: 0.8px solid #444; padding: 2.4px 4.8px; border-radius: 3.2px; background: #1a1a1a;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 3.2px;">
+                <span style="color: #ff00cc; font-size: 0.544rem; text-transform: uppercase; white-space: nowrap;">NỀN Ô CHỮ:</span>
+                <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.6px; flex: 1;">
                     <button type="button" data-bg="default" onclick="setBoardBackground('default')"
-                        style="background: #555; color: #fff; cursor: pointer; padding: 2px 1px; border: 1px solid #888; border-radius: 2px; font-size: 0.62rem; font-weight: bold !important; text-transform: uppercase;" title="Mặc định">MĐ</button>
+                        style="background: #555; color: #fff; cursor: pointer; padding: 1.6px 0.8px; border: 0.8px solid #888; border-radius: 1.6px; font-size: 0.496rem; font-weight: bold !important; text-transform: uppercase;" title="Mặc định">MĐ</button>
                     <button type="button" data-bg="Nền 1.jpg" onclick="setBoardBackground('Nền 1.jpg')"
-                        style="background: #333; border: 1px solid #39ff14; color: #39ff14; cursor: pointer; padding: 2px 1px; border-radius: 2px; font-size: 0.62rem; font-weight: bold !important;" title="Nền 1">1</button>
+                        style="background: #333; border: 0.8px solid #39ff14; color: #39ff14; cursor: pointer; padding: 1.6px 0.8px; border-radius: 1.6px; font-size: 0.496rem; font-weight: bold !important;" title="Nền 1">1</button>
                     <button type="button" data-bg="Nền 2.jpg" onclick="setBoardBackground('Nền 2.jpg')"
-                        style="background: #333; border: 1px solid #39ff14; color: #39ff14; cursor: pointer; padding: 2px 1px; border-radius: 2px; font-size: 0.62rem; font-weight: bold !important;" title="Nền 2">2</button>
+                        style="background: #333; border: 0.8px solid #39ff14; color: #39ff14; cursor: pointer; padding: 1.6px 0.8px; border-radius: 1.6px; font-size: 0.496rem; font-weight: bold !important;" title="Nền 2">2</button>
                     <button type="button" data-bg="Nền 3.jpg" onclick="setBoardBackground('Nền 3.jpg')"
-                        style="background: #333; border: 1px solid #39ff14; color: #39ff14; cursor: pointer; padding: 2px 1px; border-radius: 2px; font-size: 0.62rem; font-weight: bold !important;" title="Nền 3">3</button>
+                        style="background: #333; border: 0.8px solid #39ff14; color: #39ff14; cursor: pointer; padding: 1.6px 0.8px; border-radius: 1.6px; font-size: 0.496rem; font-weight: bold !important;" title="Nền 3">3</button>
                     <button type="button" data-bg="Nền 4.jpg" onclick="setBoardBackground('Nền 4.jpg')"
-                        style="background: #333; border: 1px solid #39ff14; color: #39ff14; cursor: pointer; padding: 2px 1px; border-radius: 2px; font-size: 0.62rem; font-weight: bold !important;" title="Nền 4">4</button>
+                        style="background: #333; border: 0.8px solid #39ff14; color: #39ff14; cursor: pointer; padding: 1.6px 0.8px; border-radius: 1.6px; font-size: 0.496rem; font-weight: bold !important;" title="Nền 4">4</button>
                     <button type="button" data-bg="Nền 5.jpg" onclick="setBoardBackground('Nền 5.jpg')"
-                        style="background: #333; border: 1px solid #39ff14; color: #39ff14; cursor: pointer; padding: 2px 1px; border-radius: 2px; font-size: 0.62rem; font-weight: bold !important;" title="Nền 5">5</button>
+                        style="background: #333; border: 0.8px solid #39ff14; color: #39ff14; cursor: pointer; padding: 1.6px 0.8px; border-radius: 1.6px; font-size: 0.496rem; font-weight: bold !important;" title="Nền 5">5</button>
                     <button type="button" data-bg="Nền 6.jpg" onclick="setBoardBackground('Nền 6.jpg')"
-                        style="background: #333; border: 1px solid #39ff14; color: #39ff14; cursor: pointer; padding: 2px 1px; border-radius: 2px; font-size: 0.62rem; font-weight: bold !important;" title="Nền 6">6</button>
+                        style="background: #333; border: 0.8px solid #39ff14; color: #39ff14; cursor: pointer; padding: 1.6px 0.8px; border-radius: 1.6px; font-size: 0.496rem; font-weight: bold !important;" title="Nền 6">6</button>
                 </div>
             </div>
         </div>
 
-        <div class="color-control-section" style="border: 1px solid #444; padding: 3px 6px; border-radius: 4px; background: #1a1a1a;">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 4px;">
-                <span style="color: #ff00cc; font-size: 0.68rem; text-transform: uppercase; white-space: nowrap;">VIỀN:</span>
-                <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; flex: 1;">
+        <div class="color-control-section" style="border: 0.8px solid #444; padding: 2.4px 4.8px; border-radius: 3.2px; background: #1a1a1a;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 3.2px;">
+                <span style="color: #ff00cc; font-size: 0.544rem; text-transform: uppercase; white-space: nowrap;">VIỀN:</span>
+                <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.6px; flex: 1;">
                     <button onclick="changeBorderColor('rgb(128,0,128)')"
-                        style="background: transparent; border: 1px solid rgb(128,0,128); color: white; cursor: pointer; padding: 2px 1px; font-size: 0.62rem;">Tím</button>
+                        style="background: transparent; border: 0.8px solid rgb(128,0,128); color: white; cursor: pointer; padding: 1.6px 0.8px; font-size: 0.496rem;">Tím</button>
                     <button onclick="changeBorderColor('rgb(255,0,0)')"
-                        style="background: transparent; border: 1px solid rgb(255,0,0); color: white; cursor: pointer; padding: 2px 1px; font-size: 0.62rem;">Đỏ</button>
+                        style="background: transparent; border: 0.8px solid rgb(255,0,0); color: white; cursor: pointer; padding: 1.6px 0.8px; font-size: 0.496rem;">Đỏ</button>
                     <button onclick="changeBorderColor('rgb(255,255,0)')"
-                        style="background: transparent; border: 1px solid rgb(255,255,0); color: white; cursor: pointer; padding: 2px 1px; font-size: 0.62rem;">Vàng</button>
+                        style="background: transparent; border: 0.8px solid rgb(255,255,0); color: white; cursor: pointer; padding: 1.6px 0.8px; font-size: 0.496rem;">Vàng</button>
                     <button onclick="changeBorderColor('rgb(0,0,255)')"
-                        style="background: transparent; border: 1px solid rgb(0,0,255); color: white; cursor: pointer; padding: 2px 1px; font-size: 0.62rem;">Xanh</button>
+                        style="background: transparent; border: 0.8px solid rgb(0,0,255); color: white; cursor: pointer; padding: 1.6px 0.8px; font-size: 0.496rem;">Xanh</button>
                     <button onclick="changeBorderColor('rgb(0,255,0)')"
-                        style="background: transparent; border: 1px solid rgb(0, 255, 0); color: white; cursor: pointer; padding: 2px 1px; font-size: 0.62rem;">Lá</button>
+                        style="background: transparent; border: 0.8px solid rgb(0, 255, 0); color: white; cursor: pointer; padding: 1.6px 0.8px; font-size: 0.496rem;">Lá</button>
                     <button onclick="changeBorderColor('rgb(255,255,255)')"
-                        style="background: #222; border: 1px solid rgb(255,255,255); color: #fff; cursor: pointer; padding: 2px 1px; font-size: 0.62rem; text-shadow: 0 0 2px #000;">Trắng</button>
+                        style="background: #222; border: 0.8px solid rgb(255,255,255); color: #fff; cursor: pointer; padding: 1.6px 0.8px; font-size: 0.496rem; text-shadow: 0 0 1.6px #000;">Trắng</button>
                     <button onclick="changeBorderColor('#00ffff')"
-                        style="background: transparent; border: 1px solid #00ffff; color: #00ffff; cursor: pointer; padding: 2px 1px; font-size: 0.62rem;">Lam</button>
+                        style="background: transparent; border: 0.8px solid #00ffff; color: #00ffff; cursor: pointer; padding: 1.6px 0.8px; font-size: 0.496rem;">Lam</button>
                 </div>
             </div>
         </div>
 
         <!-- NC ĐỎ -->
-        <div class="player-panel" style="border: 1px solid #ff0000; padding: 4px 6px; margin: 0; border-radius: 5px; background: #1a0f0f;">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 2px;">
-                <div style="display: flex; align-items: center; gap: 4px;">
-                    <span style="color: red; font-size: 0.78rem; font-weight: bold;">NC ĐỎ</span>
-                    <label style="font-size: 0.65rem; color: #ddd; cursor: pointer; display: flex; align-items: center; gap: 2px;">
+        <div class="player-panel" style="border: 0.8px solid #ff0000; padding: 3.2px 4.8px; margin: 0; border-radius: 4px; background: #1a0f0f;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 3.2px; margin-bottom: 1.6px;">
+                <div style="display: flex; align-items: center; gap: 3.2px;">
+                    <span style="color: red; font-size: 0.624rem; font-weight: bold;">NC ĐỎ</span>
+                    <label style="font-size: 0.52rem; color: #ddd; cursor: pointer; display: flex; align-items: center; gap: 1.6px;">
                         <input type="checkbox" id="chk-red-last-spin" style="cursor: pointer; margin: 0;"> Cuối
                     </label>
                 </div>
-                <div style="display: flex; gap: 2px;">
-                    <div id="disp-red-total" style="padding: 1px 4px; min-width: 30px; text-align: center; background: red; color: white; font-size: 0.72rem; border-radius: 2px;" title="Điểm tổng">0</div>
-                    <div id="disp-red-round" style="padding: 1px 4px; min-width: 30px; text-align: center; background: red; color: white; font-size: 0.72rem; border-radius: 2px;" title="Điểm vòng">0</div>
+                <div style="display: flex; gap: 1.6px;">
+                    <div id="disp-red-total" style="padding: 0.8px 3.2px; min-width: 24px; text-align: center; background: red; color: white; font-size: 0.576rem; border-radius: 1.6px;" title="Điểm tổng">0</div>
+                    <div id="disp-red-round" style="padding: 0.8px 3.2px; min-width: 24px; text-align: center; background: red; color: white; font-size: 0.576rem; border-radius: 1.6px;" title="Điểm vòng">0</div>
                 </div>
             </div>
-            <div style="display: flex; gap: 2px; margin-bottom: 2px;">
-                <input type="text" id="input-red" style="flex: 1; min-width: 0; padding: 2px 4px; background: #000; color: #fff; border: 1px solid #555; border-radius: 2px; font-size: 0.7rem;" placeholder="Nhập điểm..." oninput="formatInput(this)">
-                <input type="number" id="freq-red" value="1" min="1" style="width: 34px; padding: 2px 1px; background: #000; color: #ffff00; border: 1px solid #555; text-align: center; border-radius: 2px; font-size: 0.7rem;" title="Tần số nhân" placeholder="Tần số">
-                <button type="button" onclick="clearScoreInput('red')" style="background: #ff00ff; color: #000000; border: none; padding: 2px 4px; font-size: 0.65rem; cursor: pointer; border-radius: 2px; white-space: nowrap; font-weight: bold !important;">Xóa text</button>
+            <div style="display: flex; gap: 1.6px; margin-bottom: 1.6px;">
+                <input type="text" id="input-red" style="flex: 1; min-width: 0; padding: 1.6px 3.2px; background: #000; color: #fff; border: 0.8px solid #555; border-radius: 1.6px; font-size: 0.56rem;" placeholder="Nhập điểm..." oninput="formatInput(this)">
+                <input type="number" id="freq-red" value="1" min="1" style="width: 27.2px; padding: 1.6px 0.8px; background: #000; color: #ffff00; border: 0.8px solid #555; text-align: center; border-radius: 1.6px; font-size: 0.56rem;" title="Tần số nhân" placeholder="Tần số">
+                <button type="button" onclick="clearScoreInput('red')" style="background: #ff00ff; color: #000000; border: none; padding: 1.6px 3.2px; font-size: 0.52rem; cursor: pointer; border-radius: 1.6px; white-space: nowrap; font-weight: bold !important;">Xóa text</button>
             </div>
-            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-bottom: 2px;">
-                <button style="background: green; color: white; font-size: 0.62rem; padding: 2px 1px;" onclick="addScore('red', 'total')">TỔNG +</button>
-                <button style="background: #39ff14; color: black; font-size: 0.62rem; padding: 2px 1px;" onclick="addScore('red', 'round')">VÒNG +</button>
-                <button style="background: aqua; color: black; font-size: 0.62rem; padding: 2px 1px;" onclick="subScore('red', 'round')">VÒNG -</button>
-                <button type="button" onclick="addRoundToTotal('red')" style="background: #800080; color: #ffffff; font-size: 0.6rem; padding: 2px 1px; border: none; cursor: pointer; border-radius: 2px; font-weight: bold !important;">+ VÀO TỔNG</button>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6px; margin-bottom: 1.6px;">
+                <button style="background: green; color: white; font-size: 0.496rem; padding: 1.6px 0.8px;" onclick="addScore('red', 'total')">TỔNG +</button>
+                <button style="background: #39ff14; color: black; font-size: 0.496rem; padding: 1.6px 0.8px;" onclick="addScore('red', 'round')">VÒNG +</button>
+                <button style="background: aqua; color: black; font-size: 0.496rem; padding: 1.6px 0.8px;" onclick="subScore('red', 'round')">VÒNG -</button>
+                <button type="button" onclick="addRoundToTotal('red')" style="background: #800080; color: #ffffff; font-size: 0.48rem; padding: 1.6px 0.8px; border: none; cursor: pointer; border-radius: 1.6px; font-weight: bold !important;">+ VÀO TỔNG</button>
             </div>
-            <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; margin-bottom: 2px;">
-                <button onclick="updatePlayerLight('red', 'color')" style="background: #ff0000; color: #fff; padding: 2px 1px; cursor: pointer; font-size: 0.6rem;" title="Đèn màu">Màu</button>
-                <button onclick="updatePlayerLight('red', 'black')" style="background: #000000; color: #fff; padding: 2px 1px; cursor: pointer; font-size: 0.6rem; border: 1px solid #555;" title="Đèn đen">Đen</button>
-                <button onclick="updatePlayerLight('red', 'white')" style="background: #ffffff; color: #000; padding: 2px 1px; cursor: pointer; font-size: 0.6rem;" title="Đèn trắng">Trắng</button>
-                <button onclick="multiplyScore('red', 1.5)" style="background: red; color: #fff; padding: 2px 1px; font-size: 0.6rem;">x1.5</button>
-                <button onclick="multiplyScore('red', 2)" style="background: red; color: #fff; padding: 2px 1px; font-size: 0.6rem;">x2</button>
-                <button onclick="multiplyScore('red', 0.5)" style="background: red; color: #fff; padding: 2px 1px; font-size: 0.6rem;">:2</button>
+            <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.6px; margin-bottom: 1.6px;">
+                <button onclick="updatePlayerLight('red', 'color')" style="background: #ff0000; color: #fff; padding: 1.6px 0.8px; cursor: pointer; font-size: 0.48rem;" title="Đèn màu">Màu</button>
+                <button onclick="updatePlayerLight('red', 'black')" style="background: #000000; color: #fff; padding: 1.6px 0.8px; cursor: pointer; font-size: 0.48rem; border: 0.8px solid #555;" title="Đèn đen">Đen</button>
+                <button onclick="updatePlayerLight('red', 'white')" style="background: #ffffff; color: #000; padding: 1.6px 0.8px; cursor: pointer; font-size: 0.48rem;" title="Đèn trắng">Trắng</button>
+                <button onclick="multiplyScore('red', 1.5)" style="background: red; color: #fff; padding: 1.6px 0.8px; font-size: 0.48rem;">x1.5</button>
+                <button onclick="multiplyScore('red', 2)" style="background: red; color: #fff; padding: 1.6px 0.8px; font-size: 0.48rem;">x2</button>
+                <button onclick="multiplyScore('red', 0.5)" style="background: red; color: #fff; padding: 1.6px 0.8px; font-size: 0.48rem;">:2</button>
             </div>
-            <div style="display: flex; gap: 3px;">
-                <button onclick="resetPlayerScore('red', 'round')" style="background: #ff0000; color: #ffffff; flex: 1; padding: 2px 1px; font-size: 0.65rem; border: none; cursor: pointer; border-radius: 2px; font-weight: bold !important;">Reset vòng</button>
-                <button onclick="resetPlayerScore('red', 'total')" style="background: #ff0000; color: #ffffff; flex: 1; padding: 2px 1px; font-size: 0.65rem; border: none; cursor: pointer; border-radius: 2px; font-weight: bold !important;">Reset tổng</button>
+            <div style="display: flex; gap: 2.4px;">
+                <button onclick="resetPlayerScore('red', 'round')" style="background: #ff0000; color: #ffffff; flex: 1; padding: 1.6px 0.8px; font-size: 0.52rem; border: none; cursor: pointer; border-radius: 1.6px; font-weight: bold !important;">Reset vòng</button>
+                <button onclick="resetPlayerScore('red', 'total')" style="background: #ff0000; color: #ffffff; flex: 1; padding: 1.6px 0.8px; font-size: 0.52rem; border: none; cursor: pointer; border-radius: 1.6px; font-weight: bold !important;">Reset tổng</button>
             </div>
         </div>
 
         <!-- NC VÀNG -->
-        <div class="player-panel" style="border: 1px solid #ffff00; padding: 4px 6px; margin: 0; border-radius: 5px; background: #1a1a0f;">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 2px;">
-                <div style="display: flex; align-items: center; gap: 4px;">
-                    <span style="color: yellow; font-size: 0.78rem; font-weight: bold;">NC VÀNG</span>
-                    <label style="font-size: 0.65rem; color: #ddd; cursor: pointer; display: flex; align-items: center; gap: 2px;">
+        <div class="player-panel" style="border: 0.8px solid #ffff00; padding: 3.2px 4.8px; margin: 0; border-radius: 4px; background: #1a1a0f;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 3.2px; margin-bottom: 1.6px;">
+                <div style="display: flex; align-items: center; gap: 3.2px;">
+                    <span style="color: yellow; font-size: 0.624rem; font-weight: bold;">NC VÀNG</span>
+                    <label style="font-size: 0.52rem; color: #ddd; cursor: pointer; display: flex; align-items: center; gap: 1.6px;">
                         <input type="checkbox" id="chk-yellow-last-spin" style="cursor: pointer; margin: 0;"> Cuối
                     </label>
                 </div>
-                <div style="display: flex; gap: 2px;">
-                    <div id="disp-yellow-total" style="padding: 1px 4px; min-width: 30px; text-align: center; background: yellow; color: black; font-size: 0.72rem; border-radius: 2px;" title="Điểm tổng">0</div>
-                    <div id="disp-yellow-round" style="padding: 1px 4px; min-width: 30px; text-align: center; background: yellow; color: black; font-size: 0.72rem; border-radius: 2px;" title="Điểm vòng">0</div>
+                <div style="display: flex; gap: 1.6px;">
+                    <div id="disp-yellow-total" style="padding: 0.8px 3.2px; min-width: 24px; text-align: center; background: yellow; color: black; font-size: 0.576rem; border-radius: 1.6px;" title="Điểm tổng">0</div>
+                    <div id="disp-yellow-round" style="padding: 0.8px 3.2px; min-width: 24px; text-align: center; background: yellow; color: black; font-size: 0.576rem; border-radius: 1.6px;" title="Điểm vòng">0</div>
                 </div>
             </div>
-            <div style="display: flex; gap: 2px; margin-bottom: 2px;">
-                <input type="text" id="input-yellow" style="flex: 1; min-width: 0; padding: 2px 4px; background: #000; color: #fff; border: 1px solid #555; border-radius: 2px; font-size: 0.7rem;" placeholder="Nhập điểm..." oninput="formatInput(this)">
-                <input type="number" id="freq-yellow" value="1" min="1" style="width: 34px; padding: 2px 1px; background: #000; color: #ffff00; border: 1px solid #555; text-align: center; border-radius: 2px; font-size: 0.7rem;" title="Tần số nhân" placeholder="Tần số">
-                <button type="button" onclick="clearScoreInput('yellow')" style="background: #ff00ff; color: #000000; border: none; padding: 2px 4px; font-size: 0.65rem; cursor: pointer; border-radius: 2px; white-space: nowrap; font-weight: bold !important;">Xóa text</button>
+            <div style="display: flex; gap: 1.6px; margin-bottom: 1.6px;">
+                <input type="text" id="input-yellow" style="flex: 1; min-width: 0; padding: 1.6px 3.2px; background: #000; color: #fff; border: 0.8px solid #555; border-radius: 1.6px; font-size: 0.56rem;" placeholder="Nhập điểm..." oninput="formatInput(this)">
+                <input type="number" id="freq-yellow" value="1" min="1" style="width: 27.2px; padding: 1.6px 0.8px; background: #000; color: #ffff00; border: 0.8px solid #555; text-align: center; border-radius: 1.6px; font-size: 0.56rem;" title="Tần số nhân" placeholder="Tần số">
+                <button type="button" onclick="clearScoreInput('yellow')" style="background: #ff00ff; color: #000000; border: none; padding: 1.6px 3.2px; font-size: 0.52rem; cursor: pointer; border-radius: 1.6px; white-space: nowrap; font-weight: bold !important;">Xóa text</button>
             </div>
-            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-bottom: 2px;">
-                <button style="background: green; color: white; font-size: 0.62rem; padding: 2px 1px;" onclick="addScore('yellow', 'total')">TỔNG +</button>
-                <button style="background: #39ff14; color: black; font-size: 0.62rem; padding: 2px 1px;" onclick="addScore('yellow', 'round')">VÒNG +</button>
-                <button style="background: aqua; color: black; font-size: 0.62rem; padding: 2px 1px;" onclick="subScore('yellow', 'round')">VÒNG -</button>
-                <button type="button" onclick="addRoundToTotal('yellow')" style="background: #800080; color: #ffffff; font-size: 0.6rem; padding: 2px 1px; border: none; cursor: pointer; border-radius: 2px; font-weight: bold !important;">+ VÀO TỔNG</button>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6px; margin-bottom: 1.6px;">
+                <button style="background: green; color: white; font-size: 0.496rem; padding: 1.6px 0.8px;" onclick="addScore('yellow', 'total')">TỔNG +</button>
+                <button style="background: #39ff14; color: black; font-size: 0.496rem; padding: 1.6px 0.8px;" onclick="addScore('yellow', 'round')">VÒNG +</button>
+                <button style="background: aqua; color: black; font-size: 0.496rem; padding: 1.6px 0.8px;" onclick="subScore('yellow', 'round')">VÒNG -</button>
+                <button type="button" onclick="addRoundToTotal('yellow')" style="background: #800080; color: #ffffff; font-size: 0.48rem; padding: 1.6px 0.8px; border: none; cursor: pointer; border-radius: 1.6px; font-weight: bold !important;">+ VÀO TỔNG</button>
             </div>
-            <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; margin-bottom: 2px;">
-                <button onclick="updatePlayerLight('yellow', 'color')" style="background: #ffff00; color: #000; padding: 2px 1px; cursor: pointer; font-size: 0.6rem;" title="Đèn màu">Màu</button>
-                <button onclick="updatePlayerLight('yellow', 'black')" style="background: #000000; color: #fff; padding: 2px 1px; cursor: pointer; font-size: 0.6rem; border: 1px solid #555;" title="Đèn đen">Đen</button>
-                <button onclick="updatePlayerLight('yellow', 'white')" style="background: #ffffff; color: #000; padding: 2px 1px; cursor: pointer; font-size: 0.6rem;" title="Đèn trắng">Trắng</button>
-                <button onclick="multiplyScore('yellow', 1.5)" style="background: yellow; color: #000; padding: 2px 1px; font-size: 0.6rem;">x1.5</button>
-                <button onclick="multiplyScore('yellow', 2)" style="background: yellow; color: #000; padding: 2px 1px; font-size: 0.6rem;">x2</button>
-                <button onclick="multiplyScore('yellow', 0.5)" style="background: yellow; color: #000; padding: 2px 1px; font-size: 0.6rem;">:2</button>
+            <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.6px; margin-bottom: 1.6px;">
+                <button onclick="updatePlayerLight('yellow', 'color')" style="background: #ffff00; color: #000; padding: 1.6px 0.8px; cursor: pointer; font-size: 0.48rem;" title="Đèn màu">Màu</button>
+                <button onclick="updatePlayerLight('yellow', 'black')" style="background: #000000; color: #fff; padding: 1.6px 0.8px; cursor: pointer; font-size: 0.48rem; border: 0.8px solid #555;" title="Đèn đen">Đen</button>
+                <button onclick="updatePlayerLight('yellow', 'white')" style="background: #ffffff; color: #000; padding: 1.6px 0.8px; cursor: pointer; font-size: 0.48rem;" title="Đèn trắng">Trắng</button>
+                <button onclick="multiplyScore('yellow', 1.5)" style="background: yellow; color: #000; padding: 1.6px 0.8px; font-size: 0.48rem;">x1.5</button>
+                <button onclick="multiplyScore('yellow', 2)" style="background: yellow; color: #000; padding: 1.6px 0.8px; font-size: 0.48rem;">x2</button>
+                <button onclick="multiplyScore('yellow', 0.5)" style="background: yellow; color: #000; padding: 1.6px 0.8px; font-size: 0.48rem;">:2</button>
             </div>
-            <div style="display: flex; gap: 3px;">
-                <button onclick="resetPlayerScore('yellow', 'round')" style="background: #ffff00; color: #000000; flex: 1; padding: 2px 1px; font-size: 0.65rem; border: none; cursor: pointer; border-radius: 2px; font-weight: bold !important;">Reset vòng</button>
-                <button onclick="resetPlayerScore('yellow', 'total')" style="background: #ffff00; color: #000000; flex: 1; padding: 2px 1px; font-size: 0.65rem; border: none; cursor: pointer; border-radius: 2px; font-weight: bold !important;">Reset tổng</button>
+            <div style="display: flex; gap: 2.4px;">
+                <button onclick="resetPlayerScore('yellow', 'round')" style="background: #ffff00; color: #000000; flex: 1; padding: 1.6px 0.8px; font-size: 0.52rem; border: none; cursor: pointer; border-radius: 1.6px; font-weight: bold !important;">Reset vòng</button>
+                <button onclick="resetPlayerScore('yellow', 'total')" style="background: #ffff00; color: #000000; flex: 1; padding: 1.6px 0.8px; font-size: 0.52rem; border: none; cursor: pointer; border-radius: 1.6px; font-weight: bold !important;">Reset tổng</button>
             </div>
         </div>
 
         <!-- NC XANH -->
-        <div class="player-panel" style="border: 1px solid #008cff; padding: 4px 6px; margin: 0; border-radius: 5px; background: #0f141a;">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 2px;">
-                <div style="display: flex; align-items: center; gap: 4px;">
-                    <span style="color: #008cff; font-size: 0.78rem; font-weight: bold;">NC XANH</span>
-                    <label style="font-size: 0.65rem; color: #ddd; cursor: pointer; display: flex; align-items: center; gap: 2px;">
+        <div class="player-panel" style="border: 0.8px solid #008cff; padding: 3.2px 4.8px; margin: 0; border-radius: 4px; background: #0f141a;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 3.2px; margin-bottom: 1.6px;">
+                <div style="display: flex; align-items: center; gap: 3.2px;">
+                    <span style="color: #008cff; font-size: 0.624rem; font-weight: bold;">NC XANH</span>
+                    <label style="font-size: 0.52rem; color: #ddd; cursor: pointer; display: flex; align-items: center; gap: 1.6px;">
                         <input type="checkbox" id="chk-blue-last-spin" style="cursor: pointer; margin: 0;"> Cuối
                     </label>
                 </div>
-                <div style="display: flex; gap: 2px;">
-                    <div id="disp-blue-total" style="padding: 1px 4px; min-width: 30px; text-align: center; background: blue; color: white; font-size: 0.72rem; border-radius: 2px;" title="Điểm tổng">0</div>
-                    <div id="disp-blue-round" style="padding: 1px 4px; min-width: 30px; text-align: center; background: blue; color: white; font-size: 0.72rem; border-radius: 2px;" title="Điểm vòng">0</div>
+                <div style="display: flex; gap: 1.6px;">
+                    <div id="disp-blue-total" style="padding: 0.8px 3.2px; min-width: 24px; text-align: center; background: blue; color: white; font-size: 0.576rem; border-radius: 1.6px;" title="Điểm tổng">0</div>
+                    <div id="disp-blue-round" style="padding: 0.8px 3.2px; min-width: 24px; text-align: center; background: blue; color: white; font-size: 0.576rem; border-radius: 1.6px;" title="Điểm vòng">0</div>
                 </div>
             </div>
-            <div style="display: flex; gap: 2px; margin-bottom: 2px;">
-                <input type="text" id="input-blue" style="flex: 1; min-width: 0; padding: 2px 4px; background: #000; color: #fff; border: 1px solid #555; border-radius: 2px; font-size: 0.7rem;" placeholder="Nhập điểm..." oninput="formatInput(this)">
-                <input type="number" id="freq-blue" value="1" min="1" style="width: 34px; padding: 2px 1px; background: #000; color: #ffff00; border: 1px solid #555; text-align: center; border-radius: 2px; font-size: 0.7rem;" title="Tần số nhân" placeholder="Tần số">
-                <button type="button" onclick="clearScoreInput('blue')" style="background: #ff00ff; color: #000000; border: none; padding: 2px 4px; font-size: 0.65rem; cursor: pointer; border-radius: 2px; white-space: nowrap; font-weight: bold !important;">Xóa text</button>
+            <div style="display: flex; gap: 1.6px; margin-bottom: 1.6px;">
+                <input type="text" id="input-blue" style="flex: 1; min-width: 0; padding: 1.6px 3.2px; background: #000; color: #fff; border: 0.8px solid #555; border-radius: 1.6px; font-size: 0.56rem;" placeholder="Nhập điểm..." oninput="formatInput(this)">
+                <input type="number" id="freq-blue" value="1" min="1" style="width: 27.2px; padding: 1.6px 0.8px; background: #000; color: #ffff00; border: 0.8px solid #555; text-align: center; border-radius: 1.6px; font-size: 0.56rem;" title="Tần số nhân" placeholder="Tần số">
+                <button type="button" onclick="clearScoreInput('blue')" style="background: #ff00ff; color: #000000; border: none; padding: 1.6px 3.2px; font-size: 0.52rem; cursor: pointer; border-radius: 1.6px; white-space: nowrap; font-weight: bold !important;">Xóa text</button>
             </div>
-            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-bottom: 2px;">
-                <button style="background: green; color: white; font-size: 0.62rem; padding: 2px 1px;" onclick="addScore('blue', 'total')">TỔNG +</button>
-                <button style="background: #39ff14; color: black; font-size: 0.62rem; padding: 2px 1px;" onclick="addScore('blue', 'round')">VÒNG +</button>
-                <button style="background: aqua; color: black; font-size: 0.62rem; padding: 2px 1px;" onclick="subScore('blue', 'round')">VÒNG -</button>
-                <button type="button" onclick="addRoundToTotal('blue')" style="background: #800080; color: #ffffff; font-size: 0.6rem; padding: 2px 1px; border: none; cursor: pointer; border-radius: 2px; font-weight: bold !important;">+ VÀO TỔNG</button>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6px; margin-bottom: 1.6px;">
+                <button style="background: green; color: white; font-size: 0.496rem; padding: 1.6px 0.8px;" onclick="addScore('blue', 'total')">TỔNG +</button>
+                <button style="background: #39ff14; color: black; font-size: 0.496rem; padding: 1.6px 0.8px;" onclick="addScore('blue', 'round')">VÒNG +</button>
+                <button style="background: aqua; color: black; font-size: 0.496rem; padding: 1.6px 0.8px;" onclick="subScore('blue', 'round')">VÒNG -</button>
+                <button type="button" onclick="addRoundToTotal('blue')" style="background: #800080; color: #ffffff; font-size: 0.48rem; padding: 1.6px 0.8px; border: none; cursor: pointer; border-radius: 1.6px; font-weight: bold !important;">+ VÀO TỔNG</button>
             </div>
-            <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; margin-bottom: 2px;">
-                <button onclick="updatePlayerLight('blue', 'color')" style="background: #0000ff; color: #fff; padding: 2px 1px; cursor: pointer; font-size: 0.6rem;" title="Đèn màu">Màu</button>
-                <button onclick="updatePlayerLight('blue', 'black')" style="background: #000000; color: #fff; padding: 2px 1px; cursor: pointer; font-size: 0.6rem; border: 1px solid #555;" title="Đèn đen">Đen</button>
-                <button onclick="updatePlayerLight('blue', 'white')" style="background: #ffffff; color: #000; padding: 2px 1px; cursor: pointer; font-size: 0.6rem;" title="Đèn trắng">Trắng</button>
-                <button onclick="multiplyScore('blue', 1.5)" style="background: blue; color: #fff; padding: 2px 1px; font-size: 0.6rem;">x1.5</button>
-                <button onclick="multiplyScore('blue', 2)" style="background: blue; color: #fff; padding: 2px 1px; font-size: 0.6rem;">x2</button>
-                <button onclick="multiplyScore('blue', 0.5)" style="background: blue; color: #fff; padding: 2px 1px; font-size: 0.6rem;">:2</button>
+            <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.6px; margin-bottom: 1.6px;">
+                <button onclick="updatePlayerLight('blue', 'color')" style="background: #0000ff; color: #fff; padding: 1.6px 0.8px; cursor: pointer; font-size: 0.48rem;" title="Đèn màu">Màu</button>
+                <button onclick="updatePlayerLight('blue', 'black')" style="background: #000000; color: #fff; padding: 1.6px 0.8px; cursor: pointer; font-size: 0.48rem; border: 0.8px solid #555;" title="Đèn đen">Đen</button>
+                <button onclick="updatePlayerLight('blue', 'white')" style="background: #ffffff; color: #000; padding: 1.6px 0.8px; cursor: pointer; font-size: 0.48rem;" title="Đèn trắng">Trắng</button>
+                <button onclick="multiplyScore('blue', 1.5)" style="background: blue; color: #fff; padding: 1.6px 0.8px; font-size: 0.48rem;">x1.5</button>
+                <button onclick="multiplyScore('blue', 2)" style="background: blue; color: #fff; padding: 1.6px 0.8px; font-size: 0.48rem;">x2</button>
+                <button onclick="multiplyScore('blue', 0.5)" style="background: blue; color: #fff; padding: 1.6px 0.8px; font-size: 0.48rem;">:2</button>
             </div>
-            <div style="display: flex; gap: 3px;">
-                <button onclick="resetPlayerScore('blue', 'round')" style="background: #00ffff; color: #000000; flex: 1; padding: 2px 1px; font-size: 0.65rem; border: none; cursor: pointer; border-radius: 2px; font-weight: bold !important;">Reset vòng</button>
-                <button onclick="resetPlayerScore('blue', 'total')" style="background: #00ffff; color: #000000; flex: 1; padding: 2px 1px; font-size: 0.65rem; border: none; cursor: pointer; border-radius: 2px; font-weight: bold !important;">Reset tổng</button>
+            <div style="display: flex; gap: 2.4px;">
+                <button onclick="resetPlayerScore('blue', 'round')" style="background: #00ffff; color: #000000; flex: 1; padding: 1.6px 0.8px; font-size: 0.52rem; border: none; cursor: pointer; border-radius: 1.6px; font-weight: bold !important;">Reset vòng</button>
+                <button onclick="resetPlayerScore('blue', 'total')" style="background: #00ffff; color: #000000; flex: 1; padding: 1.6px 0.8px; font-size: 0.52rem; border: none; cursor: pointer; border-radius: 1.6px; font-weight: bold !important;">Reset tổng</button>
             </div>
         </div>
 
         <!-- 4 NÚT RESET & HIỆN ĐIỂM -->
-        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;">
-            <button style="background:purple; color:white; font-size:0.6rem; padding:3px 1px;" onclick="resetScores('round')">R.ĐIỂM VÒNG</button>
-            <button style="background:purple; color:white; font-size:0.6rem; padding:4px 1px;" onclick="resetScores('total')">R.ĐIỂM TỔNG</button>
-            <button style="background:blue; color:white; font-size:0.6rem; padding:3px 1px;" onclick="toggleDisplayScore('round')">HIỆN VÒNG</button>
-            <button style="background:blue; color:white; font-size:0.6rem; padding:3px 1px;" onclick="toggleDisplayScore('total')">HIỆN TỔNG</button>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6px;">
+            <button style="background:purple; color:white; font-size:0.48rem; padding:2.4px 0.8px;" onclick="resetScores('round')">R.ĐIỂM VÒNG</button>
+            <button style="background:purple; color:white; font-size:0.48rem; padding:3.2px 0.8px;" onclick="resetScores('total')">R.ĐIỂM TỔNG</button>
+            <button style="background:blue; color:white; font-size:0.48rem; padding:2.4px 0.8px;" onclick="toggleDisplayScore('round')">HIỆN VÒNG</button>
+            <button style="background:blue; color:white; font-size:0.48rem; padding:2.4px 0.8px;" onclick="toggleDisplayScore('total')">HIỆN TỔNG</button>
         </div>
         <!-- ĐIỀU KHIỂN Ô CHỮ (52 Ô) -->
         <div class="cell-ctrl-panel">
-            <h3 style="margin: 0 0 4px 0; font-size: 0.72rem; color: var(--pink); border-bottom: 1px solid #444; padding-bottom: 2px;">ĐIỀU KHIỂN Ô CHỮ</h3>
+            <h3 style="margin: 0 0 3.2px 0; font-size: 0.576rem; color: var(--pink); border-bottom: 0.8px solid #444; padding-bottom: 1.6px;">ĐIỀU KHIỂN Ô CHỮ</h3>
             <div id="cell-control-grid" class="cell-ctrl-grid"></div>
         </div>
     </div>
@@ -1143,7 +1149,7 @@
     <div id="mainModal" class="modal">
         <div class="modal-content">
             <h2 id="modalTitle" style="color: var(--pink); margin-top: 0;"></h2>
-            <div id="modalBody" style="font-size: 1.1rem; margin: 20px 0; color: #fff;"></div>
+            <div id="modalBody" style="font-size: 0.88rem; margin: 16px 0; color: #fff;"></div>
             <div id="modalActions"></div>
             <button class="btn-close-popup" onclick="closePopup()">ĐÓNG</button>
         </div>
@@ -1152,7 +1158,7 @@
     <div id="rejoinRoomModal" class="modal">
         <div class="modal-content">
             <h2 style="color: var(--pink); margin-top: 0;">VÀO LẠI PHÒNG</h2>
-            <div style="font-size: 0.95rem; margin-bottom: 12px; color: #fff;">Nhập mã phòng (6 chữ số):</div>
+            <div style="font-size: 0.76rem; margin-bottom: 9.6px; color: #fff;">Nhập mã phòng (6 chữ số):</div>
             <input type="text" id="rejoin-room-input" class="rejoin-input" maxlength="6" inputmode="numeric" placeholder="000000" onkeydown="if(event.key==='Enter') confirmRejoinRoom(); if(event.key==='Escape') closeRejoinRoomPopup();" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 6);">
             <div id="rejoin-room-error" class="rejoin-error"></div>
             <div class="rejoin-actions">
@@ -1980,8 +1986,8 @@
                 }
             } else {
                 const actions = `
-            <button onclick="loadFixedPuzzle()" style="background: var(--pink);color: black; width: 100%; padding: 15px; margin-bottom: 10px;">Ô CHỮ CỐ ĐỊNH</button>
-            <button onclick="showCategoryPicker()" style="background: red;color: white; width: 100%; padding: 15px;">CHỌN 1 TRONG 3 CHỦ ĐỀ</button>
+            <button onclick="loadFixedPuzzle()" style="background: var(--pink);color: black; width: 100%; padding: 12px; margin-bottom: 8px;">Ô CHỮ CỐ ĐỊNH</button>
+            <button onclick="showCategoryPicker()" style="background: red;color: white; width: 100%; padding: 12px;">CHỌN 1 TRONG 3 CHỦ ĐỀ</button>
         `;
                 showPopup(roundName, "Lựa chọn chế độ:", actions);
             }
@@ -2953,21 +2959,21 @@
             container.innerHTML = '';
 
             if (!usedChars || usedChars.length === 0) {
-                container.innerHTML = '<span style="color: #888; font-size: 0.8rem; font-style: italic;">Chưa có chữ cái nào được đoán</span>';
+                container.innerHTML = '<span style="color: #888; font-size: 0.64rem; font-style: italic;">Chưa có chữ cái nào được đoán</span>';
                 return;
             }
 
             usedChars.forEach(char => {
                 if (!char) return;
                 const box = document.createElement('div');
-                box.style.cssText = 'display: inline-flex; align-items: center; gap: 6px; background: #000; padding: 4px 8px; border-radius: 4px; border: 1px solid #555;';
+                box.style.cssText = 'display: inline-flex; align-items: center; gap: 4.8px; background: #000; padding: 3.2px 6.4px; border-radius: 3.2px; border: 0.8px solid #555;';
 
                 const letterSpan = document.createElement('span');
-                letterSpan.style.cssText = 'color: var(--neon); font-size: 1.05rem; font-weight: bold;';
+                letterSpan.style.cssText = 'color: var(--neon); font-size: 0.84rem; font-weight: bold;';
                 letterSpan.innerText = char;
 
                 const btn = document.createElement('button');
-                btn.style.cssText = 'background: green; color: white; font-weight: bold !important; font-size: 0.75rem; padding: 3px 8px; border: none; border-radius: 3px; cursor: pointer; text-transform: uppercase;';
+                btn.style.cssText = 'background: green; color: white; font-weight: bold !important; font-size: 0.6rem; padding: 2.4px 6.4px; border: none; border-radius: 2.4px; cursor: pointer; text-transform: uppercase;';
                 btn.innerText = 'Khôi phục';
                 btn.onclick = () => restoreLetter(char);
 
@@ -3077,8 +3083,8 @@
             bgBtns.forEach(btn => {
                 const btnBg = btn.getAttribute('data-bg');
                 if (btnBg === currentBoardBg || (currentBoardBg === 'default' && btnBg === 'default')) {
-                    btn.style.setProperty('outline', '2px solid #ffff00', 'important');
-                    btn.style.setProperty('box-shadow', '0 0 6px #ffff00', 'important');
+                    btn.style.setProperty('outline', '1.6px solid #ffff00', 'important');
+                    btn.style.setProperty('box-shadow', '0 0 4.8px #ffff00', 'important');
                 } else {
                     btn.style.removeProperty('outline');
                     btn.style.removeProperty('box-shadow');
@@ -3246,7 +3252,7 @@
             let allInputs = [];
             config.forEach(({ r, startCol, count }) => {
                 const rowDiv = document.createElement('div');
-                rowDiv.style.cssText = 'display: flex; gap: 3px; justify-content: center; width: 100%;';
+                rowDiv.style.cssText = 'display: flex; gap: 2.4px; justify-content: center; width: 100%;';
                 for (let c = 0; c < count; c++) {
                     const actualCol = startCol + c;
                     const input = document.createElement('input');
@@ -3254,7 +3260,7 @@
                     input.id = `custom-cell-${r}-${actualCol}`;
                     input.className = 'custom-cell-input';
                     input.maxLength = 2;
-                    input.style.cssText = 'width: 26px; height: 28px; text-align: center; font-size: 13px; font-weight: bold; text-transform: uppercase; background: #000; color: #39ff14; border: 1px solid #555; border-radius: 2px; padding: 0; outline: none;';
+                    input.style.cssText = 'width: 20.8px; height: 22.4px; text-align: center; font-size: 10.4px; font-weight: bold; text-transform: uppercase; background: #000; color: #39ff14; border: 0.8px solid #555; border-radius: 1.6px; padding: 0; outline: none;';
                     input.dataset.r = r;
                     input.dataset.c = actualCol;
 
