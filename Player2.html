@@ -978,8 +978,13 @@
                         ? parsePosList(newData.marked_positions)
                         : boardStateCache.markedPositions;
 
+                    const isSamePuzzle = (puzzle === (boardStateCache.puzzle_text || ""))
+                        && (newData.board_layout === undefined || JSON.stringify(layoutData) === JSON.stringify(boardStateCache.boardLayout));
+                    const rawRevStr = typeof newData.revealed_positions === 'string' ? newData.revealed_positions.trim() : '';
                     const revealedPositions = newData.revealed_positions !== undefined
-                        ? parsePosList(newData.revealed_positions)
+                        ? ((!isSamePuzzle || rawRevStr === '')
+                            ? parsePosList(newData.revealed_positions)
+                            : Array.from(new Set([...(boardStateCache.revealedPositions || []), ...parsePosList(newData.revealed_positions)])))
                         : boardStateCache.revealedPositions;
 
                     const decodingPositions = newData.decoding_positions !== undefined

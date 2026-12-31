@@ -527,6 +527,16 @@
             return str.split(',').map(x => parseInt(x.trim(), 10)).filter(n => !isNaN(n) && n >= 1 && n <= 52);
         }
 
+        function mergeMonotonicRevealedPositions(prevList, nextRaw, isSamePuzzle) {
+            const rawStr = typeof nextRaw === 'string' ? nextRaw.trim() : '';
+            if (!isSamePuzzle || rawStr === '') {
+                return parsePosList(nextRaw);
+            }
+            const merged = new Set(Array.isArray(prevList) ? prevList : []);
+            parsePosList(nextRaw).forEach(p => merged.add(p));
+            return Array.from(merged);
+        }
+
         function rcToPosition(r, c) {
             if (r === 0) return (c >= 1 && c <= 12) ? c : null;
             if (r === 1) return (c >= 0 && c <= 13) ? 13 + c : null;
@@ -876,8 +886,11 @@
                     const markedPos = data.marked_positions !== undefined
                         ? parsePosList(data.marked_positions)
                         : boardStateCache.markedPositions;
+                    const nextPuzzleText = data.puzzle_text !== undefined ? (data.puzzle_text || "") : boardStateCache.puzzle_text;
+                    const isSamePuzzle = (nextPuzzleText === (boardStateCache.puzzle_text || ""))
+                        && (data.board_layout === undefined || JSON.stringify(lay) === JSON.stringify(boardStateCache.boardLayout));
                     const revPos = data.revealed_positions !== undefined
-                        ? parsePosList(data.revealed_positions)
+                        ? mergeMonotonicRevealedPositions(boardStateCache.revealedPositions, data.revealed_positions, isSamePuzzle)
                         : boardStateCache.revealedPositions;
                     const decodingPos = data.decoding_positions !== undefined
                         ? parsePosList(data.decoding_positions)

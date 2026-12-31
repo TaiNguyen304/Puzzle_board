@@ -1091,6 +1091,9 @@
         let currentPuzzleRaw = "";
         let currentLayout = null;
         let quickInterval = null;
+        let quickRunToken = 0;
+        let quickTickInFlight = false;
+        let quickRevealedSet = new Set();
         let countdownInterval = null;
         let countdownValue = 45;
         let scores = { red: { total: 0, round: 0 }, yellow: { total: 0, round: 0 }, blue: { total: 0, round: 0 } };
@@ -1105,6 +1108,30 @@
         let cellRevealedPosSet = new Set();
         let cellIsFullReveal = false;
         let cellControlQueue = Promise.resolve();
+
+        function parsePosNumberList(val) {
+            if (!val) return [];
+            return String(val).split(',').map(x => parseInt(x.trim(), 10)).filter(n => !isNaN(n) && n > 0);
+        }
+
+        function mergeRevealedIntoSet(targetSet, dbVal) {
+            parsePosNumberList(dbVal).forEach(p => targetSet.add(p));
+            return Array.from(targetSet);
+        }
+
+        function stopQuickFlipOnly() {
+            quickRunToken++;
+            quickTickInFlight = false;
+            if (quickInterval) {
+                clearInterval(quickInterval);
+                quickInterval = null;
+            }
+        }
+
+        function resetQuickRevealState() {
+            stopQuickFlipOnly();
+            quickRevealedSet = new Set();
+        }
 
         function ensureRealtimeChannels() {
             if (!window.commonRealtimeChannel) {
@@ -1711,6 +1738,7 @@
         }
 
         async function sendToBoard(cat, layout) {
+            resetQuickRevealState();
             currentLayout = layout;
 
             const catUpper = String(cat || "").toUpperCase();
@@ -1849,10 +1877,8 @@
         }
 
         async function quickStart() {
-            if (quickInterval) {
-                clearInterval(quickInterval);
-                quickInterval = null;
-            }
+            resetQuickRevealState();
+            const myStartToken = quickRunToken;
             stopCountdown();
             usedChars = [];
 
@@ -1868,66 +1894,72 @@
             };
 
             await db.from('wheel_game').update(updatePayload).eq('room_id', currentRoomId);
+            if (myStartToken !== quickRunToken) return;
+            cellMarkedSet = new Set(); cellRevealedPosSet = new Set(); refreshCellControlGrid();
             renderKeyboard();
             quickResume();
         }
 
         function quickStop() {
-            if (quickInterval) {
-                clearInterval(quickInterval);
-                quickInterval = null;
-            }
+            stopQuickFlipOnly();
             stopCountdown();
         }
 
         async function quickResume() {
-            if (quickInterval) {
-                clearInterval(quickInterval);
-                quickInterval = null;
-            }
+            stopQuickFlipOnly();
+            const myToken = quickRunToken;
 
             await db.from('wheel_game').update({
                 is_buzzer_locked: false,
                 buzzer_player: "",
                 border_color: 'rgb(128,0,128)'
             }).eq('room_id', currentRoomId);
+            if (myToken !== quickRunToken) return;
 
             quickInterval = setInterval(async () => {
-                const { data } = await db.from('wheel_game').select('revealed_positions, buzzer_player').eq('room_id', currentRoomId).single();
-                if (data && data.buzzer_player && String(data.buzzer_player).trim() !== "" && data.buzzer_player !== "0" && data.buzzer_player !== 0) {
-                    quickStop();
-                    return;
-                }
-                let revPos = data && data.revealed_positions ? data.revealed_positions.split(',').filter(Boolean).map(Number) : [];
+                if (quickTickInFlight || myToken !== quickRunToken) return;
+                quickTickInFlight = true;
+                try {
+                    const { data } = await db.from('wheel_game').select('revealed_positions, buzzer_player').eq('room_id', currentRoomId).single();
+                    if (myToken !== quickRunToken) return;
+                    if (data && data.buzzer_player && String(data.buzzer_player).trim() !== "" && data.buzzer_player !== "0" && data.buzzer_player !== 0) {
+                        quickStop();
+                        return;
+                    }
+                    let revPos = mergeRevealedIntoSet(quickRevealedSet, data && data.revealed_positions);
 
-                let availablePositions = [];
-                for (let r = 0; r < 4; r++) {
-                    for (let c = 0; c < 14; c++) {
-                        let cellData = currentLayout ? currentLayout[r][c] : null;
-                        let char = (cellData && typeof cellData === 'object') ? (cellData.char || cellData.v) : cellData;
+                    let availablePositions = [];
+                    for (let r = 0; r < 4; r++) {
+                        for (let c = 0; c < 14; c++) {
+                            let cellData = currentLayout ? currentLayout[r][c] : null;
+                            let char = (cellData && typeof cellData === 'object') ? (cellData.char || cellData.v) : cellData;
 
-                        if (char && String(char).trim() !== "") {
-                            let pos = rcToPosition(r, c);
-                            if (pos && !revPos.includes(pos)) {
-                                availablePositions.push(pos);
+                            if (char && String(char).trim() !== "") {
+                                let pos = rcToPosition(r, c);
+                                if (pos && !quickRevealedSet.has(pos)) {
+                                    availablePositions.push(pos);
+                                }
                             }
                         }
                     }
+
+                    if (availablePositions.length === 0) {
+                        if (myToken === quickRunToken) stopQuickFlipOnly();
+                        return;
+                    }
+
+                    const randomPos = availablePositions[Math.floor(Math.random() * availablePositions.length)];
+                    if (myToken !== quickRunToken) return;
+                    quickRevealedSet.add(randomPos);
+                    revPos = Array.from(quickRevealedSet);
+                    cellRevealedPosSet = new Set(revPos);
+
+                    await db.from('wheel_game').update({
+                        revealed_positions: revPos.join(',')
+                    }).eq('room_id', currentRoomId);
+                } finally {
+                    if (myToken === quickRunToken) quickTickInFlight = false;
                 }
-
-                if (availablePositions.length === 0) {
-                    clearInterval(quickInterval);
-                    quickInterval = null;
-                    return;
-                }
-
-                const randomPos = availablePositions[Math.floor(Math.random() * availablePositions.length)];
-                revPos.push(randomPos);
-
-                await db.from('wheel_game').update({
-                    revealed_positions: revPos.join(',')
-                }).eq('room_id', currentRoomId);
-
             }, 700);
         }
 

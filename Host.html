@@ -809,6 +809,9 @@
         function updateHostUI(newData) {
             if (!newData) return;
 
+            const prevPuzzleText = boardStateCache.puzzle_text || "";
+            const prevLayoutJson = JSON.stringify(boardStateCache.board_layout || []);
+
             if (newData.puzzle_text !== undefined) boardStateCache.puzzle_text = newData.puzzle_text;
             if (newData.category !== undefined) boardStateCache.category = newData.category;
             if (newData.round_name !== undefined) boardStateCache.round_name = newData.round_name;
@@ -827,7 +830,16 @@
 
             if (newData.pending_positions !== undefined) boardStateCache.pending_positions = parsePosList(newData.pending_positions);
             if (newData.marked_positions !== undefined) boardStateCache.marked_positions = parsePosList(newData.marked_positions);
-            if (newData.revealed_positions !== undefined) boardStateCache.revealed_positions = parsePosList(newData.revealed_positions);
+            if (newData.revealed_positions !== undefined) {
+                const isSamePuzzle = ((boardStateCache.puzzle_text || "") === prevPuzzleText)
+                    && (newData.board_layout === undefined || JSON.stringify(boardStateCache.board_layout || []) === prevLayoutJson);
+                const rawRevStr = typeof newData.revealed_positions === 'string' ? newData.revealed_positions.trim() : '';
+                if (!isSamePuzzle || rawRevStr === '') {
+                    boardStateCache.revealed_positions = parsePosList(newData.revealed_positions);
+                } else {
+                    boardStateCache.revealed_positions = Array.from(new Set([...(boardStateCache.revealed_positions || []), ...parsePosList(newData.revealed_positions)]));
+                }
+            }
             if (newData.decoding_positions !== undefined) boardStateCache.decoding_positions = parsePosList(newData.decoding_positions);
 
             if (newData.is_full_reveal !== undefined) boardStateCache.is_full_reveal = newData.is_full_reveal;
